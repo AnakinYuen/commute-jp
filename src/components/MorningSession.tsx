@@ -1,0 +1,454 @@
+import { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  CheckCircle2,
+  ChevronLeft,
+  Eye,
+  Volume2,
+  Sparkles,
+} from 'lucide-react';
+import { conjugateVerb, FORM_LABELS } from '../lib/conjugation';
+import { speakJapanese, stopSpeaking } from '../lib/speech';
+import { createInitialProgress, previewIntervals, reviewCard } from '../lib/srs';
+import type { Card, PlaybackSpeed, Rating, SRSProgress } from '../types';
+import { FuriganaSentence, FuriganaWord } from './FuriganaText';
+
+interface MorningSessionProps {
+  initialQueue: Card[];
+  progressMap: Map<string, SRSProgress>;
+  showFurigana: boolean;
+  ttsRate: PlaybackSpeed;
+  onToggleFurigana: () => void;
+  onRateCard: (updated: SRSProgress) => Promise<void>;
+  onFinishSession: (summary: {
+    cardsReviewed: number;
+    durationSec: number;
+    wrongCardIds: string[];
+  }) => Promise<void>;
+  onExit: () => void;
+}
+
+const TYPE_BADGES: Record<Card['type'], { label: string; color: string }> = {
+  vocab: { label: '詞彙', color: 'text-[#5BA4CF] bg-[#5BA4CF]/12' },
+  verb_conjugation: { label: '動詞變化', color: 'text-[#E87A4A] bg-[#E87A4A]/14' },
+  grammar_particle: { label: '助詞', color: 'text-[#3FB984] bg-[#3FB984]/14' },
+};
+
+const RATINGS: Array<{
+  rating: Rating;
+  label: string;
+  sub: string;
+  className: string;
+}> = [
+  {
+    rating: 1,
+    label: '再嚟',
+    sub: 'Again',
+    className: 'bg-[#E56B6F]/16 text-[#F6A5A8] border-[#E56B6F]/30 active:bg-[#E56B6F]/28',
+  },
+  {
+    rating: 2,
+    label: '有難度',
+    sub: 'Hard',
+    className: 'bg-[#E5A93C]/16 text-[#F4CE83] border-[#E5A93C]/30 active:bg-[#E5A93C]/28',
+  },
+  {
+    rating: 3,
+    label: '記得',
+    sub: 'Good',
+    className: 'bg-[#3FB984]/18 text-[#8BE2BA] border-[#3FB984]/35 active:bg-[#3FB984]/30',
+  },
+  {
+    rating: 4,
+    label: '輕鬆',
+    sub: 'Easy',
+    className: 'bg-[#5BA4CF]/16 text-[#9AD0EE] border-[#5BA4CF]/30 active:bg-[#5BA4CF]/28',
+  },
+];
+
+export function MorningSession({
+  initialQueue,
+  progressMap,
+  showFurigana,
+  ttsRate,
+  onToggleFurigana,
+  onRateCard,
+  onFinishSession,
+  onExit,
+}: MorningSessionProps) {
+  const [queue, setQueue] = useState<Card[]>(initialQueue);
+  const [localProgress, setLocalProgress] = useState<Map<string, SRSProgress>>(
+    () => new Map(progressMap),
+  );
+  const [revealed, setRevealed] = useState(false);
+  const [reviewedCount, setReviewedCount] = useState(0);
+  const [wrongIds, setWrongIds] = useState<string[]>([]);
+  const [finished, setFinished] = useState(initialQueue.length === 0);
+  const [finishedDurationMins, setFinishedDurationMins] = useState(1);
+  const [totalTarget] = useState(Math.max(1, initialQueue.length));
+  const startTimeRef = useRef<number>(0);
+  const loggedRef = useRef(false);
+
+  useEffect(() => {
+    startTimeRef.current = Date.now();
+  }, []);
+
+  const currentCard = queue[0] ?? null;
+  const currentProgress = currentCard
+    ? localProgress.get(currentCard.id) ?? createInitialProgress(currentCard.id)
+    : null;
+
+  const intervalLabels = useMemo(() => {
+    if (!currentProgress) return null;
+    return previewIntervals(currentProgress);
+  }, [currentProgress]);
+
+  const conjugationInfo = useMemo(() => {
+    if (!currentCard?.conjugation_meta) return null;
+    const { group, dictionary_form, target_form } = currentCard.conjugation_meta;
+    return conjugateVerb(dictionary_form, currentCard.kana, group, target_form);
+  }, [currentCard]);
+
+  useEffect(() => {
+    return () => {
+      stopSpeaking();
+    };
+  }, []);
+
+  const finalize = async (finalReviewed: number, finalWrong: string[]) => {
+    if (loggedRef.current) return;
+    loggedRef.current = true;
+    const durationSec = Math.max(
+      1,
+      Math.round((Date.now() - (startTimeRef.current || Date.now())) / 1000),
+    );
+    setFinishedDurationMins(Math.max(1, Math.round(durationSec / 60)));
+    if (finalReviewed > 0) {
+      await onFinishSession({
+        cardsReviewed: finalReviewed,
+        durationSec,
+        wrongCardIds: finalWrong,
+      });
+    }
+  };
+
+  const handleExit = async () => {
+    stopSpeaking();
+    await finalize(reviewedCount, wrongIds);
+    onExit();
+  };
+
+  const handleRate = async (rating: Rating) => {
+    if (!currentCard || !currentProgress) return;
+    stopSpeaking();
+
+    const result = reviewCard(currentProgress, rating);
+    await onRateCard(result.next);
+
+    const nextMap = new Map(localProgress);
+    nextMap.set(currentCard.id, result.next);
+    setLocalProgress(nextMap);
+
+    const nextReviewed = reviewedCount + 1;
+    const nextWrong = rating === 1 ? [...wrongIds, currentCard.id] : wrongIds;
+    setReviewedCount(nextReviewed);
+    setWrongIds(nextWrong);
+
+    const rest = queue.slice(1);
+    let nextQueue: Card[];
+    if (result.requeueInSession) {
+      // Re-insert 2-3 cards ahead so commuter gets another active recall rep
+      const insertAt = Math.min(rest.length, rating === 1 ? 2 : 3);
+      nextQueue = [...rest.slice(0, insertAt), currentCard, ...rest.slice(insertAt)];
+    } else {
+      nextQueue = rest;
+    }
+
+    setRevealed(false);
+    setQueue(nextQueue);
+
+    if (nextQueue.length === 0) {
+      setFinished(true);
+      await finalize(nextReviewed, nextWrong);
+    }
+  };
+
+  // Convenient keyboard shortcuts for desktop review
+  useEffect(() => {
+    if (finished) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === ' ' && !revealed) {
+        e.preventDefault();
+        setRevealed(true);
+      } else if (revealed && (e.key === '1' || e.key === '2' || e.key === '3' || e.key === '4')) {
+        void handleRate(Number(e.key) as Rating);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  });
+
+  if (finished) {
+    const mins = finishedDurationMins;
+    const uniqueWrong = new Set(wrongIds).size;
+    return (
+      <div className="flex min-h-[100dvh] flex-col items-center justify-center px-6 text-center pb-safe">
+        <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-[#3FB984]/16 text-[#3FB984] mb-5">
+          <CheckCircle2 className="h-9 w-9" />
+        </div>
+        <h2 className="text-2xl font-bold tracking-tight text-[#F1F5F0]">
+          {reviewedCount > 0 ? '返工節完成，叻仔！' : '今日排程已全部清晒'}
+        </h2>
+        <p className="mt-2 text-sm text-[#8490A0] leading-relaxed">
+          {reviewedCount > 0
+            ? `啱啱溫咗 ${reviewedCount} 次（約 ${mins} 分鐘）· 需要重溫 ${uniqueWrong} 張。`
+            : '可以去「練習」做 2 分鐘動詞／助詞快測，或者聽住放工模式溫故知新。'}
+        </p>
+        <button
+          id="morning-done-btn"
+          type="button"
+          onClick={onExit}
+          className="mt-8 h-14 w-full max-w-[300px] rounded-2xl bg-[#E87A4A] text-base font-semibold text-[#0D1117] active:scale-[0.98]"
+        >
+          返回今日
+        </button>
+      </div>
+    );
+  }
+
+  if (!currentCard || !currentProgress || !intervalLabels) return null;
+
+  const badge = TYPE_BADGES[currentCard.type];
+  const progressPct = Math.min(100, Math.round(((totalTarget - queue.length) / totalTarget) * 100));
+  const isRelearning = currentProgress.state === 'relearning';
+
+  const ruleLine =
+    currentCard.type === 'verb_conjugation'
+      ? conjugationInfo?.rule_zh
+      : currentCard.particle_meta?.one_line_rule_zh;
+
+  const audioText =
+    currentCard.type === 'grammar_particle' ? currentCard.example_ja : currentCard.japanese;
+
+  return (
+    <div className="flex min-h-[100dvh] flex-col px-4 pt-safe pb-safe">
+      {/* Top Bar */}
+      <header className="flex items-center gap-3 py-2">
+        <button
+          id="morning-exit-btn"
+          type="button"
+          onClick={() => void handleExit()}
+          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#151B23] border border-white/10 text-[#B9C2CF] active:bg-[#1C2430]"
+          aria-label="結束返工模式"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+
+        <div className="flex-1">
+          <div className="flex items-center justify-between text-[11px] text-[#8490A0] mb-1.5">
+            <span>主動記憶</span>
+            <span className="tabular-nums">餘 {queue.length} 張</span>
+          </div>
+          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1C2430]">
+            <div
+              className="h-full rounded-full bg-[#E87A4A] transition-all duration-300"
+              style={{ width: `${Math.max(4, progressPct)}%` }}
+            />
+          </div>
+        </div>
+
+        <button
+          id="morning-furigana-btn"
+          type="button"
+          onClick={onToggleFurigana}
+          className={`flex h-12 min-w-[48px] items-center justify-center rounded-2xl border px-3 text-sm font-semibold transition-colors ${
+            showFurigana
+              ? 'bg-[#E87A4A]/16 border-[#E87A4A]/40 text-[#F2A684]'
+              : 'bg-[#151B23] border-white/10 text-[#8490A0]'
+          }`}
+          aria-label="切換振假名"
+        >
+          {showFurigana ? 'あ' : '漢'}
+        </button>
+      </header>
+
+      {/* Main Flashcard */}
+      <main className="flex-1 flex flex-col justify-center py-3">
+        <div className="surface-card rounded-3xl p-6 flex flex-col min-h-[340px]">
+          {/* Card Meta */}
+          <div className="flex items-center justify-between gap-2 mb-6">
+            <div className="flex items-center gap-2">
+              <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${badge.color}`}>
+                {badge.label}
+              </span>
+              <span className="rounded-full bg-[#1C2430] px-2.5 py-1 text-xs font-medium text-[#8490A0]">
+                {currentCard.level}
+              </span>
+              {isRelearning && (
+                <span className="rounded-full bg-[#E56B6F]/16 px-2.5 py-1 text-xs font-medium text-[#F5A3A6]">
+                  重溫
+                </span>
+              )}
+            </div>
+
+            <button
+              id="morning-speak-btn"
+              type="button"
+              onClick={() => void speakJapanese(audioText, ttsRate)}
+              className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1C2430] text-[#B9C2CF] active:bg-[#263142]"
+              aria-label="播放日文讀音"
+            >
+              <Volume2 className="h-5 w-5" />
+            </button>
+          </div>
+
+          {/* Front Prompt */}
+          <div className="flex-1 flex flex-col items-center justify-center text-center my-2">
+            {currentCard.type === 'grammar_particle' ? (
+              <div className="w-full">
+                <FuriganaSentence
+                  japanese={
+                    revealed
+                      ? currentCard.example_ja
+                      : currentCard.particle_meta?.sentence_blank ?? currentCard.japanese
+                  }
+                  kana={
+                    revealed ? currentCard.example_kana : currentCard.kana
+                  }
+                  showFurigana={revealed || showFurigana}
+                  className="text-2xl leading-relaxed font-semibold text-[#F1F5F0]"
+                  kanaClassName="text-sm text-[#9AA6B6] mb-2"
+                />
+                {!revealed && (
+                  <p className="mt-4 text-xs text-[#8490A0]">諗一諗括號應該填咩助詞？</p>
+                )}
+              </div>
+            ) : (
+              <div>
+                <div className="text-4xl leading-snug font-bold tracking-wide text-[#F1F5F0]">
+                  <FuriganaWord
+                    japanese={currentCard.japanese}
+                    kana={currentCard.kana}
+                    showFurigana={revealed || showFurigana}
+                  />
+                </div>
+                {currentCard.type === 'verb_conjugation' && currentCard.conjugation_meta && (
+                  <div className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-[#1C2430] px-4 py-2 text-xs text-[#B9C2CF]">
+                    <span>{currentCard.conjugation_meta.group}類動詞</span>
+                    <span className="text-white/20">·</span>
+                    <span className="font-semibold text-[#E87A4A]">
+                      變「{FORM_LABELS[currentCard.conjugation_meta.target_form].ja}」
+                    </span>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+
+          {/* Revealed Back */}
+          {revealed && (
+            <div className="mt-5 pt-5 border-t border-white/10 space-y-4 animate-reveal">
+              <div className="flex flex-wrap items-baseline justify-between gap-2">
+                <div>
+                  {currentCard.type !== 'grammar_particle' && (
+                    <div className="text-sm text-[#9AA6B6] mb-0.5">{currentCard.kana}</div>
+                  )}
+                  <div className="text-xl font-semibold text-[#F1F5F0]">
+                    {currentCard.meaning_zh}
+                  </div>
+                </div>
+
+                {currentCard.type === 'verb_conjugation' && conjugationInfo && (
+                  <div className="rounded-2xl bg-[#E87A4A]/14 px-3.5 py-2 text-right">
+                    <div className="text-[11px] text-[#F2A684]">
+                      {FORM_LABELS[currentCard.conjugation_meta!.target_form].ja}
+                    </div>
+                    <div className="text-lg font-bold text-[#F1F5F0]">
+                      {conjugationInfo.kanji}
+                      <span className="ml-1.5 text-xs font-normal text-[#B9C2CF]">
+                        ({conjugationInfo.kana})
+                      </span>
+                    </div>
+                  </div>
+                )}
+
+                {currentCard.type === 'grammar_particle' && currentCard.particle_meta && (
+                  <div className="rounded-2xl bg-[#3FB984]/16 px-4 py-1.5 text-center">
+                    <div className="text-[10px] text-[#8BE2BA]">答案</div>
+                    <div className="text-xl font-bold text-[#F1F5F0]">
+                      {currentCard.particle_meta.answer}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* 1-line Grammar / Conjugation Rule Hint */}
+              {ruleLine && (
+                <div className="flex items-start gap-2 rounded-2xl bg-[#1C2430] px-3.5 py-2.5 text-xs leading-relaxed text-[#E5C9A8]">
+                  <Sparkles className="h-4 w-4 shrink-0 text-[#E87A4A] mt-0.5" />
+                  <span>{ruleLine}</span>
+                </div>
+              )}
+
+              {/* Concise Example Sentence */}
+              {currentCard.type !== 'grammar_particle' && (
+                <div className="rounded-2xl bg-[#0D1117]/70 border border-white/8 p-3.5 flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <FuriganaSentence
+                      japanese={currentCard.example_ja}
+                      kana={currentCard.example_kana}
+                      showFurigana={true}
+                      className="text-sm font-medium leading-relaxed text-[#F1F5F0]"
+                      kanaClassName="text-[11px] text-[#8490A0] mb-0.5"
+                    />
+                    <p className="text-xs text-[#9AA6B6] mt-1">{currentCard.example_zh}</p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => void speakJapanese(currentCard.example_ja, ttsRate)}
+                    className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#1C2430] text-[#B9C2CF] active:bg-[#263142]"
+                    aria-label="讀出例句"
+                  >
+                    <Volume2 className="h-4 w-4" />
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
+      </main>
+
+      {/* Bottom Thumb Action Zone */}
+      <footer className="pt-2 pb-2">
+        {!revealed ? (
+          <button
+            id="morning-reveal-btn"
+            type="button"
+            onClick={() => setRevealed(true)}
+            className="flex h-14 w-full items-center justify-center gap-2 rounded-2xl bg-[#E87A4A] text-base font-semibold text-[#0D1117] shadow-lg shadow-black/25 active:scale-[0.98]"
+          >
+            <Eye className="h-5 w-5" />
+            顯示答案
+          </button>
+        ) : (
+          <div className="grid grid-cols-4 gap-2">
+            {RATINGS.map(({ rating, label, sub, className }) => (
+              <button
+                key={rating}
+                id={`rate-${rating}-btn`}
+                type="button"
+                onClick={() => void handleRate(rating)}
+                className={`flex min-h-[60px] flex-col items-center justify-center rounded-2xl border px-1 py-2 transition-transform active:scale-95 ${className}`}
+              >
+                <span className="text-xs font-bold leading-tight">{label}</span>
+                <span className="mt-0.5 text-[11px] font-medium opacity-80 tabular-nums">
+                  {intervalLabels[rating]}
+                </span>
+                <span className="sr-only">{sub}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </footer>
+    </div>
+  );
+}

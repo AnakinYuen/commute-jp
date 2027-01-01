@@ -1,0 +1,1132 @@
+[
+  {
+    "id": "verb-01",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "行く",
+    "kana": "いく",
+    "meaning_zh": "去（前往某地）",
+    "example_ja": "毎日 電車で 会社へ 行きます。",
+    "example_kana": "まいにち でんしゃで かいしゃへ いきます。",
+    "example_zh": "每日搭地鐵去公司。",
+    "conjugation_meta": {
+      "group": 1,
+      "dictionary_form": "行く",
+      "target_form": "te"
+    }
+  },
+  {
+    "id": "verb-02",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "帰る",
+    "kana": "かえる",
+    "meaning_zh": "返屋企／返去",
+    "example_ja": "今日は 七時に 家へ 帰ります。",
+    "example_kana": "きょうは しちじに いえへ かえります。",
+    "example_zh": "今日七點返屋企。",
+    "conjugation_meta": {
+      "group": 1,
+      "dictionary_form": "帰る",
+      "target_form": "te"
+    }
+  },
+  {
+    "id": "verb-03",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "乗る",
+    "kana": "のる",
+    "meaning_zh": "搭（車／地鐵）",
+    "example_ja": "朝 八時の 電車に 乗ります。",
+    "example_kana": "あさ はちじの でんしゃに のります。",
+    "example_zh": "朝早搭八點班車。",
+    "conjugation_meta": {
+      "group": 1,
+      "dictionary_form": "乗る",
+      "target_form": "te"
+    }
+  },
+  {
+    "id": "verb-04",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "買う",
+    "kana": "かう",
+    "meaning_zh": "買",
+    "example_ja": "駅で 朝の コーヒーを 買います。",
+    "example_kana": "えきで あさの コーヒーを かいます。",
+    "example_zh": "喺車站買朝早杯咖啡。",
+    "conjugation_meta": {
+      "group": 1,
+      "dictionary_form": "買う",
+      "target_form": "ta"
+    }
+  },
+  {
+    "id": "verb-05",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "会う",
+    "kana": "あう",
+    "meaning_zh": "見面／約見",
+    "example_ja": "仕事の後で 友だちに 会います。",
+    "example_kana": "しごとのあとで ともだちに あいます。",
+    "example_zh": "放工後同朋友見面。",
+    "conjugation_meta": {
+      "group": 1,
+      "dictionary_form": "会う",
+      "target_form": "nai"
+    }
+  },
+  {
+    "id": "verb-06",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "使う",
+    "kana": "つかう",
+    "meaning_zh": "用／使用",
+    "example_ja": "ここで この カードを 使いますか。",
+    "example_kana": "ここで この カードを つかいますか。",
+    "example_zh": "喺呢度用唔用得呢張卡？",
+    "conjugation_meta": {
+      "group": 1,
+      "dictionary_form": "使う",
+      "target_form": "masu"
+    }
+  },
+  {
+    "id": "verb-07",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "待つ",
+    "kana": "まつ",
+    "meaning_zh": "等",
+    "example_ja": "少し ここで 待って ください。",
+    "example_kana": "すこし ここで まって ください。",
+    "example_zh": "唔該喺呢度等一陣。",
+    "conjugation_meta": {
+      "group": 1,
+      "dictionary_form": "待つ",
+      "target_form": "te"
+    }
+  },
+  {
+    "id": "verb-08",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "持つ",
+    "kana": "もつ",
+    "meaning_zh": "攞／拎／帶住",
+    "example_ja": "今日は 傘を 持って 行きます。",
+    "example_kana": "きょうは かさを もって いきます。",
+    "example_zh": "今日帶把遮出門。",
+    "conjugation_meta": {
+      "group": 1,
+      "dictionary_form": "持つ",
+      "target_form": "te"
+    }
+  },
+  {
+    "id": "verb-09",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "書く",
+    "kana": "かく",
+    "meaning_zh": "寫",
+    "example_ja": "ここに 名前を 書いて ください。",
+    "example_kana": "ここに なまえを かいて ください。",
+    "example_zh": "請喺呢度寫低個名。",
+    "conjugation_meta": {
+      "group": 1,
+      "dictionary_form": "書く",
+      "target_form": "te"
+    }
+  },
+  {
+    "id": "verb-10",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "聞く",
+    "kana": "きく",
+    "meaning_zh": "聽／問",
+    "example_ja": "電車で 日本の 音楽を 聞きます。",
+    "example_kana": "でんしゃで にほんの おんがくを ききます。",
+    "example_zh": "喺車上面聽日本歌。",
+    "conjugation_meta": {
+      "group": 1,
+      "dictionary_form": "聞く",
+      "target_form": "te"
+    }
+  },
+  {
+    "id": "verb-11",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "歩く",
+    "kana": "あるく",
+    "meaning_zh": "行路",
+    "example_ja": "駅から 会社まで 十分 歩きます。",
+    "example_kana": "えきから かいしゃまで じゅっぷん あるきます。",
+    "example_zh": "由車站行去公司要十分鐘。",
+    "conjugation_meta": {
+      "group": 1,
+      "dictionary_form": "歩く",
+      "target_form": "te"
+    }
+  },
+  {
+    "id": "verb-12",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "働く",
+    "kana": "はたらく",
+    "meaning_zh": "返工／做嘢",
+    "example_ja": "九時から 六時まで 働きます。",
+    "example_kana": "くじから ろくじまで はたらきます。",
+    "example_zh": "九點做到六點。",
+    "conjugation_meta": {
+      "group": 1,
+      "dictionary_form": "働く",
+      "target_form": "nai"
+    }
+  },
+  {
+    "id": "verb-13",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "急ぐ",
+    "kana": "いそぐ",
+    "meaning_zh": "趕時間／快啲",
+    "example_ja": "時間が ないから 急いで ください。",
+    "example_kana": "じかんが ないから いそいで ください。",
+    "example_zh": "唔夠時間喇，唔該快啲。",
+    "conjugation_meta": {
+      "group": 1,
+      "dictionary_form": "急ぐ",
+      "target_form": "te"
+    }
+  },
+  {
+    "id": "verb-14",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "飲む",
+    "kana": "のむ",
+    "meaning_zh": "飲",
+    "example_ja": "毎朝 冷たい 水を 飲みます。",
+    "example_kana": "まいあさ つめたい みずを のみます。",
+    "example_zh": "每日朝早都飲凍水。",
+    "conjugation_meta": {
+      "group": 1,
+      "dictionary_form": "飲む",
+      "target_form": "te"
+    }
+  },
+  {
+    "id": "verb-15",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "読む",
+    "kana": "よむ",
+    "meaning_zh": "讀／睇（書）",
+    "example_ja": "バスの中で この 本を 読みました。",
+    "example_kana": "バスのなかで この ほんを よみました。",
+    "example_zh": "喺巴士上面睇咗呢本書。",
+    "conjugation_meta": {
+      "group": 1,
+      "dictionary_form": "読む",
+      "target_form": "ta"
+    }
+  },
+  {
+    "id": "verb-16",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "休む",
+    "kana": "やすむ",
+    "meaning_zh": "休息／請假",
+    "example_ja": "明日は 仕事を 休みます。",
+    "example_kana": "あしたは しごとを やすみます。",
+    "example_zh": "聽日請假唔返工。",
+    "conjugation_meta": {
+      "group": 1,
+      "dictionary_form": "休む",
+      "target_form": "nai"
+    }
+  },
+  {
+    "id": "verb-17",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "遊ぶ",
+    "kana": "あそぶ",
+    "meaning_zh": "玩／行街",
+    "example_ja": "土曜日に 友だちと 遊びます。",
+    "example_kana": "どようびに ともだちと あそびます。",
+    "example_zh": "星期六同朋友去玩。",
+    "conjugation_meta": {
+      "group": 1,
+      "dictionary_form": "遊ぶ",
+      "target_form": "te"
+    }
+  },
+  {
+    "id": "verb-18",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "話す",
+    "kana": "はなす",
+    "meaning_zh": "講／傾計",
+    "example_ja": "もう少し ゆっくり 話して ください。",
+    "example_kana": "もうすこし ゆっくり はなして ください。",
+    "example_zh": "唔該講慢少少。",
+    "conjugation_meta": {
+      "group": 1,
+      "dictionary_form": "話す",
+      "target_form": "potential"
+    }
+  },
+  {
+    "id": "verb-19",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "食べる",
+    "kana": "たべる",
+    "meaning_zh": "食",
+    "example_ja": "夜 八時に 晩ごはんを 食べます。",
+    "example_kana": "よる はちじに ばんごはんを たべます。",
+    "example_zh": "夜晚八點食晚飯。",
+    "conjugation_meta": {
+      "group": 2,
+      "dictionary_form": "食べる",
+      "target_form": "te"
+    }
+  },
+  {
+    "id": "verb-20",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "見る",
+    "kana": "みる",
+    "meaning_zh": "睇",
+    "example_ja": "昨日の 夜 映画を 見ました。",
+    "example_kana": "きのうの よる えいがを みました。",
+    "example_zh": "琴晚睇咗套戲。",
+    "conjugation_meta": {
+      "group": 2,
+      "dictionary_form": "見る",
+      "target_form": "ta"
+    }
+  },
+  {
+    "id": "verb-21",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "起きる",
+    "kana": "おきる",
+    "meaning_zh": "起身",
+    "example_ja": "毎朝 七時に 起きます。",
+    "example_kana": "まいあさ しちじに おきます。",
+    "example_zh": "每日朝早七點起身。",
+    "conjugation_meta": {
+      "group": 2,
+      "dictionary_form": "起きる",
+      "target_form": "masu"
+    }
+  },
+  {
+    "id": "verb-22",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "寝る",
+    "kana": "ねる",
+    "meaning_zh": "瞓覺",
+    "example_ja": "今日は 早く 寝たいです。",
+    "example_kana": "きょうは はやく ねたいです。",
+    "example_zh": "今日想早啲瞓。",
+    "conjugation_meta": {
+      "group": 2,
+      "dictionary_form": "寝る",
+      "target_form": "nai"
+    }
+  },
+  {
+    "id": "verb-23",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "降りる",
+    "kana": "おりる",
+    "meaning_zh": "落（車／地鐵）",
+    "example_ja": "次の 駅で 電車を 降ります。",
+    "example_kana": "つぎの えきで でんしゃを おります。",
+    "example_zh": "下一個站落車。",
+    "conjugation_meta": {
+      "group": 2,
+      "dictionary_form": "降りる",
+      "target_form": "te"
+    }
+  },
+  {
+    "id": "verb-24",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "出る",
+    "kana": "でる",
+    "meaning_zh": "出（門／站）",
+    "example_ja": "八時に 家を 出ます。",
+    "example_kana": "はちじに いえを でます。",
+    "example_zh": "八點出門口。",
+    "conjugation_meta": {
+      "group": 2,
+      "dictionary_form": "出る",
+      "target_form": "ta"
+    }
+  },
+  {
+    "id": "verb-25",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "開ける",
+    "kana": "あける",
+    "meaning_zh": "開（門／窗）",
+    "example_ja": "暑いから 窓を 開けて ください。",
+    "example_kana": "あついから まどを あけて ください。",
+    "example_zh": "好熱，唔該開隻窗。",
+    "conjugation_meta": {
+      "group": 2,
+      "dictionary_form": "開ける",
+      "target_form": "te"
+    }
+  },
+  {
+    "id": "verb-26",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "閉める",
+    "kana": "しめる",
+    "meaning_zh": "閂（門／窗）",
+    "example_ja": "寒いから ドアを 閉めます。",
+    "example_kana": "さむいから ドアを しめます。",
+    "example_zh": "好凍，閂返道門先。",
+    "conjugation_meta": {
+      "group": 2,
+      "dictionary_form": "閉める",
+      "target_form": "nai"
+    }
+  },
+  {
+    "id": "verb-27",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "教える",
+    "kana": "おしえる",
+    "meaning_zh": "教／話俾人知",
+    "example_ja": "日本語を 教えて ください。",
+    "example_kana": "にほんごを おしえて ください。",
+    "example_zh": "唔該教我日文。",
+    "conjugation_meta": {
+      "group": 2,
+      "dictionary_form": "教える",
+      "target_form": "potential"
+    }
+  },
+  {
+    "id": "verb-28",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "忘れる",
+    "kana": "わすれる",
+    "meaning_zh": "唔記得／忘記",
+    "example_ja": "傘を 電車に 忘れました。",
+    "example_kana": "かさを でんしゃに わすれました。",
+    "example_zh": "漏低咗把遮喺地鐵。",
+    "conjugation_meta": {
+      "group": 2,
+      "dictionary_form": "忘れる",
+      "target_form": "nai"
+    }
+  },
+  {
+    "id": "verb-29",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "する",
+    "kana": "する",
+    "meaning_zh": "做／整",
+    "example_ja": "毎日 三十分 日本語を 勉強します。",
+    "example_kana": "まいにち さんじゅっぷん にほんごを べんきょうします。",
+    "example_zh": "每日溫三十分鐘日文。",
+    "conjugation_meta": {
+      "group": 3,
+      "dictionary_form": "する",
+      "target_form": "te"
+    }
+  },
+  {
+    "id": "verb-30",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "来る",
+    "kana": "くる",
+    "meaning_zh": "嚟／來",
+    "example_ja": "もうすぐ 電車が 来ます。",
+    "example_kana": "もうすぐ でんしゃが きます。",
+    "example_zh": "列車好快就到。",
+    "conjugation_meta": {
+      "group": 3,
+      "dictionary_form": "来る",
+      "target_form": "te"
+    }
+  },
+  {
+    "id": "part-01",
+    "type": "grammar_particle",
+    "level": "N5",
+    "japanese": "私（　）香港人です。",
+    "kana": "わたし（　）ホンコンじんです。",
+    "meaning_zh": "我係香港人。",
+    "example_ja": "私は 香港人です。",
+    "example_kana": "わたしは ホンコンじんです。",
+    "example_zh": "我係香港人。",
+    "particle_meta": {
+      "sentence_blank": "私（　）香港人です。",
+      "answer": "は",
+      "one_line_rule_zh": "「は」標示句子主題（講緊邊個人／事）。"
+    }
+  },
+  {
+    "id": "part-02",
+    "type": "grammar_particle",
+    "level": "N5",
+    "japanese": "雨（　）降ります。",
+    "kana": "あめ（　）ふります。",
+    "meaning_zh": "落緊雨／會落雨。",
+    "example_ja": "雨が 降ります。",
+    "example_kana": "あめが ふります。",
+    "example_zh": "會落雨。",
+    "particle_meta": {
+      "sentence_blank": "雨（　）降ります。",
+      "answer": "が",
+      "one_line_rule_zh": "自然現象（落雨、刮風）嘅主語固定用「が」。"
+    }
+  },
+  {
+    "id": "part-03",
+    "type": "grammar_particle",
+    "level": "N5",
+    "japanese": "朝ごはん（　）食べます。",
+    "kana": "あさごはん（　）たべます。",
+    "meaning_zh": "食早餐。",
+    "example_ja": "朝ごはんを 食べます。",
+    "example_kana": "あさごはんを たべます。",
+    "example_zh": "食早餐。",
+    "particle_meta": {
+      "sentence_blank": "朝ごはん（　）食べます。",
+      "answer": "を",
+      "one_line_rule_zh": "「を」放喺動作直接作用嘅對象（賓語）後面。"
+    }
+  },
+  {
+    "id": "part-04",
+    "type": "grammar_particle",
+    "level": "N5",
+    "japanese": "毎朝 七時（　）起きます。",
+    "kana": "まいあさ しちじ（　）おきます。",
+    "meaning_zh": "每日朝早七點起身。",
+    "example_ja": "毎朝 七時に 起きます。",
+    "example_kana": "まいあさ しちじに おきます。",
+    "example_zh": "每日朝早七點起身。",
+    "particle_meta": {
+      "sentence_blank": "毎朝 七時（　）起きます。",
+      "answer": "に",
+      "one_line_rule_zh": "具體時間點（七時、月曜日）後面用「に」。"
+    }
+  },
+  {
+    "id": "part-05",
+    "type": "grammar_particle",
+    "level": "N5",
+    "japanese": "毎日 電車（　）会社へ 行きます。",
+    "kana": "まいにち でんしゃ（　）かいしゃへ いきます。",
+    "meaning_zh": "每日搭地鐵去公司。",
+    "example_ja": "毎日 電車で 会社へ 行きます。",
+    "example_kana": "まいにち でんしゃで かいしゃへ いきます。",
+    "example_zh": "每日搭地鐵去公司。",
+    "particle_meta": {
+      "sentence_blank": "毎日 電車（　）会社へ 行きます。",
+      "answer": "で",
+      "one_line_rule_zh": "「で」表示交通工具或方法手段（搭地鐵 = 電車で）。"
+    }
+  },
+  {
+    "id": "part-06",
+    "type": "grammar_particle",
+    "level": "N5",
+    "japanese": "明日 日本（　）行きます。",
+    "kana": "あした にほん（　）いきます。",
+    "meaning_zh": "聽日去日本。",
+    "example_ja": "明日 日本へ 行きます。",
+    "example_kana": "あした にほんへ いきます。",
+    "example_zh": "聽日去日本。",
+    "particle_meta": {
+      "sentence_blank": "明日 日本（　）行きます。",
+      "answer": "へ",
+      "one_line_rule_zh": "「へ」（讀 e）表示移動方向，配 行く・来る・帰る。"
+    }
+  },
+  {
+    "id": "part-07",
+    "type": "grammar_particle",
+    "level": "N5",
+    "japanese": "友だち（　）昼ごはんを 食べます。",
+    "kana": "ともだち（　）ひるごはんを たべます。",
+    "meaning_zh": "同朋友食晏。",
+    "example_ja": "友だちと 昼ごはんを 食べます。",
+    "example_kana": "ともだちと ひるごはんを たべます。",
+    "example_zh": "同朋友食晏。",
+    "particle_meta": {
+      "sentence_blank": "友だち（　）昼ごはんを 食べます。",
+      "answer": "と",
+      "one_line_rule_zh": "「と」表示「同某人一齊」（名詞 A と）。"
+    }
+  },
+  {
+    "id": "part-08",
+    "type": "grammar_particle",
+    "level": "N5",
+    "japanese": "仕事は 九時（　）始まります。",
+    "kana": "しごとは くじ（　）はじまります。",
+    "meaning_zh": "份工九點開始。",
+    "example_ja": "仕事は 九時から 始まります。",
+    "example_kana": "しごとは くじから はじまります。",
+    "example_zh": "份工九點開始。",
+    "particle_meta": {
+      "sentence_blank": "仕事は 九時（　）始まります。",
+      "answer": "から",
+      "one_line_rule_zh": "「から」表示時間或地點嘅起點（由……開始）。"
+    }
+  },
+  {
+    "id": "part-09",
+    "type": "grammar_particle",
+    "level": "N5",
+    "japanese": "駅から 会社（　）歩きます。",
+    "kana": "えきから かいしゃ（　）あるきます。",
+    "meaning_zh": "由車站行去公司。",
+    "example_ja": "駅から 会社まで 歩きます。",
+    "example_kana": "えきから かいしゃまで あるきます。",
+    "example_zh": "由車站行去公司。",
+    "particle_meta": {
+      "sentence_blank": "駅から 会社（　）歩きます。",
+      "answer": "まで",
+      "one_line_rule_zh": "「まで」表示時間或地點嘅終點（去到……為止）。"
+    }
+  },
+  {
+    "id": "part-10",
+    "type": "grammar_particle",
+    "level": "N5",
+    "japanese": "駅の 近くに 銀行（　）あります。",
+    "kana": "えきの ちかくに ぎんこう（　）あります。",
+    "meaning_zh": "車站附近有間銀行。",
+    "example_ja": "駅の 近くに 銀行が あります。",
+    "example_kana": "えきの ちかくに ぎんこうが あります。",
+    "example_zh": "車站附近有間銀行。",
+    "particle_meta": {
+      "sentence_blank": "駅の 近くに 銀行（　）あります。",
+      "answer": "が",
+      "one_line_rule_zh": "「〜が あります／います」表示存在嘅物件或人用「が」。"
+    }
+  },
+  {
+    "id": "part-11",
+    "type": "grammar_particle",
+    "level": "N5",
+    "japanese": "カフェ（　）日本語を 勉強します。",
+    "kana": "カフェ（　）にほんごを べんきょうします。",
+    "meaning_zh": "喺咖啡店溫日文。",
+    "example_ja": "カフェで 日本語を 勉強します。",
+    "example_kana": "カフェで にほんごを べんきょうします。",
+    "example_zh": "喺咖啡店溫日文。",
+    "particle_meta": {
+      "sentence_blank": "カフェ（　）日本語を 勉強します。",
+      "answer": "で",
+      "one_line_rule_zh": "動作發生嘅地點用「で」（靜態存在先用「に」）。"
+    }
+  },
+  {
+    "id": "part-12",
+    "type": "grammar_particle",
+    "level": "N5",
+    "japanese": "次の 駅で 電車（　）降ります。",
+    "kana": "つぎの えきで でんしゃ（　）おります。",
+    "meaning_zh": "喺下個站落車。",
+    "example_ja": "次の 駅で 電車を 降ります。",
+    "example_kana": "つぎの えきで でんしゃを おります。",
+    "example_zh": "喺下個站落車。",
+    "particle_meta": {
+      "sentence_blank": "次の 駅で 電車（　）降ります。",
+      "answer": "を",
+      "one_line_rule_zh": "離開交通工具／場所用「を」（上車用「に」：電車に乗る）。"
+    }
+  },
+  {
+    "id": "part-13",
+    "type": "grammar_particle",
+    "level": "N5",
+    "japanese": "私は 電車（　）乗ります。",
+    "kana": "わたしは でんしゃ（　）のります。",
+    "meaning_zh": "我搭地鐵。",
+    "example_ja": "私は 電車に 乗ります。",
+    "example_kana": "わたしは でんしゃに のります。",
+    "example_zh": "我搭地鐵。",
+    "particle_meta": {
+      "sentence_blank": "私は 電車（　）乗ります。",
+      "answer": "に",
+      "one_line_rule_zh": "「乗る」嘅目的地／乘搭物件固定配「に」。"
+    }
+  },
+  {
+    "id": "part-14",
+    "type": "grammar_particle",
+    "level": "N5",
+    "japanese": "部屋（　）猫が います。",
+    "kana": "へや（　）ねこが います。",
+    "meaning_zh": "間房入面有隻貓。",
+    "example_ja": "部屋に 猫が います。",
+    "example_kana": "へやに ねこが います。",
+    "example_zh": "間房入面有隻貓。",
+    "particle_meta": {
+      "sentence_blank": "部屋（　）猫が います。",
+      "answer": "に",
+      "one_line_rule_zh": "靜態存在嘅位置（有……喺度）用「に」。"
+    }
+  },
+  {
+    "id": "part-15",
+    "type": "grammar_particle",
+    "level": "N5",
+    "japanese": "私は 日本の 料理（　）好きです。",
+    "kana": "わたしは にほんの りょうり（　）すきです。",
+    "meaning_zh": "我鍾意日本菜。",
+    "example_ja": "私は 日本の 料理が 好きです。",
+    "example_kana": "わたしは にほんの りょうりが すきです。",
+    "example_zh": "我鍾意日本菜。",
+    "particle_meta": {
+      "sentence_blank": "私は 日本の 料理（　）好きです。",
+      "answer": "が",
+      "one_line_rule_zh": "喜好・能力（好き・嫌い・わかる）嘅對象用「が」。"
+    }
+  },
+  {
+    "id": "part-16",
+    "type": "grammar_particle",
+    "level": "N5",
+    "japanese": "コーヒー（　）パンを 買いました。",
+    "kana": "コーヒー（　）パンを かいました。",
+    "meaning_zh": "買咗咖啡同麵包。",
+    "example_ja": "コーヒーと パンを 買いました。",
+    "example_kana": "コーヒーと パンを かいました。",
+    "example_zh": "買咗咖啡同麵包。",
+    "particle_meta": {
+      "sentence_blank": "コーヒー（　）パンを 買いました。",
+      "answer": "と",
+      "one_line_rule_zh": "「と」連接名詞代表「A 同 B」（完全列舉）。"
+    }
+  },
+  {
+    "id": "part-17",
+    "type": "grammar_particle",
+    "level": "N5",
+    "japanese": "今日は 忙しいです。明日（　）暇です。",
+    "kana": "きょうは いそがしいです。あした（　）ひまです。",
+    "meaning_zh": "今日好忙，聽日得閒。",
+    "example_ja": "今日は 忙しいですが、明日は 暇です。",
+    "example_kana": "きょうは いそがしいですが、あしたは ひまです。",
+    "example_zh": "今日好忙，但係聽日得閒。",
+    "particle_meta": {
+      "sentence_blank": "今日は 忙しいですが、明日（　）暇です。",
+      "answer": "は",
+      "one_line_rule_zh": "「は」亦有對比語氣（今日忙，相反聽日得閒）。"
+    }
+  },
+  {
+    "id": "part-18",
+    "type": "grammar_particle",
+    "level": "N5",
+    "japanese": "八時（　）家を 出ます。",
+    "kana": "はちじ（　）いえを でます。",
+    "meaning_zh": "八點出門口。",
+    "example_ja": "八時に 家を 出ます。",
+    "example_kana": "はちじに いえを でます。",
+    "example_zh": "八點出門口。",
+    "particle_meta": {
+      "sentence_blank": "八時（　）家を 出ます。",
+      "answer": "に",
+      "one_line_rule_zh": "數字時間點後面固定加「に」（今日・明日等唔使加）。"
+    }
+  },
+  {
+    "id": "part-19",
+    "type": "grammar_particle",
+    "level": "N5",
+    "japanese": "この 店は 夜 十時（　）開いて います。",
+    "kana": "この みせは よる じゅうじ（　）あいて います。",
+    "meaning_zh": "呢間舖頭開到夜晚十點。",
+    "example_ja": "この 店は 夜 十時まで 開いて います。",
+    "example_kana": "この みせは よる じゅうじまで あいて います。",
+    "example_zh": "呢間舖頭開到夜晚十點。",
+    "particle_meta": {
+      "sentence_blank": "この 店は 夜 十時（　）開いて います。",
+      "answer": "まで",
+      "one_line_rule_zh": "持續狀態嘅截止時間用「まで」（開到十點）。"
+    }
+  },
+  {
+    "id": "part-20",
+    "type": "grammar_particle",
+    "level": "N5",
+    "japanese": "雨が 降って います（　）、傘を 持ちます。",
+    "kana": "あめが ふって います（　）、かさを もちます。",
+    "meaning_zh": "因為落緊雨，所以帶把遮。",
+    "example_ja": "雨が 降って いますから、傘を 持ちます。",
+    "example_kana": "あめが ふって いますから、かさを もちます。",
+    "example_zh": "因為落緊雨，所以帶把遮。",
+    "particle_meta": {
+      "sentence_blank": "雨が 降って います（　）、傘を 持ちます。",
+      "answer": "から",
+      "one_line_rule_zh": "放喺句子後面嘅「から」表示原因（因為……所以）。"
+    }
+  },
+  {
+    "id": "vocab-01",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "駅",
+    "kana": "えき",
+    "meaning_zh": "車站（港鐵站）",
+    "example_ja": "駅の 近くに 小さい 店が あります。",
+    "example_kana": "えきの ちかくに ちいさい みせが あります。",
+    "example_zh": "車站附近有間細舖。"
+  },
+  {
+    "id": "vocab-02",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "電車",
+    "kana": "でんしゃ",
+    "meaning_zh": "列車／地鐵",
+    "example_ja": "朝の 電車は とても 人が 多いです。",
+    "example_kana": "あさの でんしゃは とても ひとが おおいです。",
+    "example_zh": "朝早班地鐵真係好多人。"
+  },
+  {
+    "id": "vocab-03",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "会社",
+    "kana": "かいしゃ",
+    "meaning_zh": "公司",
+    "example_ja": "私の 会社は 駅の 前に あります。",
+    "example_kana": "わたしの かいしゃは えきの まえに あります。",
+    "example_zh": "我間公司就喺車站前面。"
+  },
+  {
+    "id": "vocab-04",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "朝",
+    "kana": "あさ",
+    "meaning_zh": "朝早",
+    "example_ja": "朝 コーヒーを 飲んで 会社へ 行きます。",
+    "example_kana": "あさ コーヒーを のんで かいしゃへ いきます。",
+    "example_zh": "朝早飲杯咖啡就返公司。"
+  },
+  {
+    "id": "vocab-05",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "夜",
+    "kana": "よる",
+    "meaning_zh": "夜晚",
+    "example_ja": "夜 音楽を 聞きながら 帰ります。",
+    "example_kana": "よる おんがくを ききながら かえります。",
+    "example_zh": "夜晚一路聽歌一路返屋企。"
+  },
+  {
+    "id": "vocab-06",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "今日",
+    "kana": "きょう",
+    "meaning_zh": "今日",
+    "example_ja": "今日は いい 天気ですね。",
+    "example_kana": "きょうは いい てんきですね。",
+    "example_zh": "今日天氣好好喎。"
+  },
+  {
+    "id": "vocab-07",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "明日",
+    "kana": "あした",
+    "meaning_zh": "聽日",
+    "example_ja": "明日 朝 八時に 会いましょう。",
+    "example_kana": "あした あさ はちじに あいましょう。",
+    "example_zh": "聽朝八點見啦。"
+  },
+  {
+    "id": "vocab-08",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "毎日",
+    "kana": "まいにち",
+    "meaning_zh": "每日",
+    "example_ja": "毎日 日本語を 少し 勉強します。",
+    "example_kana": "まいにち にほんごを すこし べんきょうします。",
+    "example_zh": "每日溫少少日文。"
+  },
+  {
+    "id": "vocab-09",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "時間",
+    "kana": "じかん",
+    "meaning_zh": "時間",
+    "example_ja": "朝は あまり 時間が ありません。",
+    "example_kana": "あさは あまり じかんが ありません。",
+    "example_zh": "朝早唔係太夠時間。"
+  },
+  {
+    "id": "vocab-10",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "仕事",
+    "kana": "しごと",
+    "meaning_zh": "返工／工作",
+    "example_ja": "仕事は 六時に 終わります。",
+    "example_kana": "しごとは ろくじに おわります。",
+    "example_zh": "六點收工。"
+  },
+  {
+    "id": "vocab-11",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "お金",
+    "kana": "おかね",
+    "meaning_zh": "錢",
+    "example_ja": "財布に お金が 少し あります。",
+    "example_kana": "さいふに おかねが すこし あります。",
+    "example_zh": "銀包有少少錢。"
+  },
+  {
+    "id": "vocab-12",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "電話",
+    "kana": "でんわ",
+    "meaning_zh": "電話",
+    "example_ja": "夜 友だちに 電話を します。",
+    "example_kana": "よる ともだちに でんわを します。",
+    "example_zh": "夜晚打電話俾朋友。"
+  },
+  {
+    "id": "vocab-13",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "切符",
+    "kana": "きっぷ",
+    "meaning_zh": "車飛",
+    "example_ja": "ここで 切符を 買います。",
+    "example_kana": "ここで きっぷを かいます。",
+    "example_zh": "喺呢度買車飛。"
+  },
+  {
+    "id": "vocab-14",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "傘",
+    "kana": "かさ",
+    "meaning_zh": "遮（雨傘）",
+    "example_ja": "雨ですから 傘を 持って 行きます。",
+    "example_kana": "あめですから かさを もって いきます。",
+    "example_zh": "落雨喇，帶把遮先出門。"
+  },
+  {
+    "id": "vocab-15",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "お弁当",
+    "kana": "おべんとう",
+    "meaning_zh": "飯盒／便當",
+    "example_ja": "お昼に お弁当を 食べました。",
+    "example_kana": "おひるに おべんとうを たべました。",
+    "example_zh": "晏晝食咗飯盒。"
+  },
+  {
+    "id": "vocab-16",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "水",
+    "kana": "みず",
+    "meaning_zh": "水",
+    "example_ja": "水を 一本 ください。",
+    "example_kana": "みずを いっぽん ください。",
+    "example_zh": "唔該俾支水我。"
+  },
+  {
+    "id": "vocab-17",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "コーヒー",
+    "kana": "コーヒー",
+    "meaning_zh": "咖啡",
+    "example_ja": "冷たい コーヒーは 好きですか。",
+    "example_kana": "つめたい コーヒーは すきですか。",
+    "example_zh": "你鍾唔鍾意飲凍咖啡？"
+  },
+  {
+    "id": "vocab-18",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "本",
+    "kana": "ほん",
+    "meaning_zh": "書",
+    "example_ja": "電車で 日本語の 本を 読みます。",
+    "example_kana": "でんしゃで にほんごの ほんを よみます。",
+    "example_zh": "喺地鐵睇日文書。"
+  },
+  {
+    "id": "vocab-19",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "友だち",
+    "kana": "ともだち",
+    "meaning_zh": "朋友",
+    "example_ja": "日曜日に 友だちと 映画を 見ます。",
+    "example_kana": "にちようびに ともだちと えいがを みます。",
+    "example_zh": "星期日同朋友去睇戲。"
+  },
+  {
+    "id": "vocab-20",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "先生",
+    "kana": "せんせい",
+    "meaning_zh": "老師",
+    "example_ja": "先生は とても やさしいです。",
+    "example_kana": "せんせいは とても やさしいです。",
+    "example_zh": "老師好溫柔／好好人。"
+  },
+  {
+    "id": "vocab-21",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "家",
+    "kana": "いえ",
+    "meaning_zh": "屋企",
+    "example_ja": "私の 家は 駅から 近いです。",
+    "example_kana": "わたしの いえは えきから ちかいです。",
+    "example_zh": "我屋企離車站好近。"
+  },
+  {
+    "id": "vocab-22",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "部屋",
+    "kana": "へや",
+    "meaning_zh": "房／房間",
+    "example_ja": "この 部屋は 明るくて きれいです。",
+    "example_kana": "この へやは あかるくて きれいです。",
+    "example_zh": "呢間房又光又乾淨。"
+  },
+  {
+    "id": "vocab-23",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "店",
+    "kana": "みせ",
+    "meaning_zh": "舖頭",
+    "example_ja": "あの 店の パンは おいしいです。",
+    "example_kana": "あの みせの パンは おいしいです。",
+    "example_zh": "嗰間舖頭嘅麵包好好食。"
+  },
+  {
+    "id": "vocab-24",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "銀行",
+    "kana": "ぎんこう",
+    "meaning_zh": "銀行",
+    "example_ja": "銀行は 三時に 閉まります。",
+    "example_kana": "ぎんこうは さんじに しまります。",
+    "example_zh": "銀行三點閂門。"
+  },
+  {
+    "id": "vocab-25",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "病院",
+    "kana": "びょういん",
+    "meaning_zh": "醫院／診所",
+    "example_ja": "駅の 後ろに 病院が あります。",
+    "example_kana": "えきの うしろに びょういんが あります。",
+    "example_zh": "車站後面有間醫院。"
+  },
+  {
+    "id": "vocab-26",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "暑い",
+    "kana": "あつい",
+    "meaning_zh": "熱（天氣）",
+    "example_ja": "夏の 香港は とても 暑いです。",
+    "example_kana": "なつの ホンコンは とても あついです。",
+    "example_zh": "夏天嘅香港真係好熱。"
+  },
+  {
+    "id": "vocab-27",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "寒い",
+    "kana": "さむい",
+    "meaning_zh": "凍（天氣）",
+    "example_ja": "電車の中は 少し 寒いです。",
+    "example_kana": "でんしゃのなかは すこし さむいです。",
+    "example_zh": "地鐵入面有少少凍。"
+  },
+  {
+    "id": "vocab-28",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "忙しい",
+    "kana": "いそがしい",
+    "meaning_zh": "忙",
+    "example_ja": "今週は とても 忙しいです。",
+    "example_kana": "こんしゅうは とても いそがしいです。",
+    "example_zh": "呢個禮拜真係好忙。"
+  },
+  {
+    "id": "vocab-29",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "高い",
+    "kana": "たかい",
+    "meaning_zh": "貴／高",
+    "example_ja": "この かばんは 少し 高いです。",
+    "example_kana": "この かばんは すこし たかいです。",
+    "example_zh": "呢個袋有少少貴。"
+  },
+  {
+    "id": "vocab-30",
+    "type": "vocab",
+    "level": "N5",
+    "japanese": "安い",
+    "kana": "やすい",
+    "meaning_zh": "平（價錢）",
+    "example_ja": "この 店は 安くて おいしいです。",
+    "example_kana": "この みせは やすくて おいしいです。",
+    "example_zh": "呢間舖又平又好食。"
+  }
+]
