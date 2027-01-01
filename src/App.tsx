@@ -13,24 +13,28 @@ import {
   exportBackup,
   importBackupOrCards,
   loadAllData,
+  recordErrorEvent,
   recordSessionLog,
   resetAllProgress,
   saveProgress,
   updateSettings,
 } from './lib/db';
+import { ERROR_TAG_META, selectTargetedMiniSessionCards } from './lib/errors';
 import { getVoiceStatus, subscribeVoicesChanged, type VoiceStatus } from './lib/speech';
 import { buildStudyQueue, getLocalDateKey } from './lib/srs';
 import type {
   AppSettings,
   AppTab,
   Card,
+  ErrorEvent,
+  ErrorTag,
   PlaybackSpeed,
   SessionLog,
   SRSProgress,
 } from './types';
 import { DEFAULT_SETTINGS } from './types';
 
-type ActiveSession = 'none' | 'morning' | 'evening';
+type ActiveSession = 'none' | 'morning' | 'evening' | 'targeted';
 
 const NAV_TABS: Array<{ id: AppTab; label: string; icon: typeof CalendarCheck2 }> = [
   { id: 'today', label: '今日', icon: CalendarCheck2 },
@@ -44,10 +48,13 @@ export function App() {
   const [cards, setCards] = useState<Card[]>([]);
   const [progressMap, setProgressMap] = useState<Map<string, SRSProgress>>(() => new Map());
   const [sessionLogs, setSessionLogs] = useState<SessionLog[]>([]);
+  const [errorLogs, setErrorLogs] = useState<ErrorEvent[]>([]);
   const [settings, setSettings] = useState<AppSettings>(DEFAULT_SETTINGS);
 
   const [tab, setTab] = useState<AppTab>('today');
   const [activeSession, setActiveSession] = useState<ActiveSession>('none');
+  const [targetedQueue, setTargetedQueue] = useState<Card[]>([]);
+  const [targetedTitle, setTargetedTitle] = useState('弱點特訓');
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [voiceStatus, setVoiceStatus] = useState<VoiceStatus>(() => getVoiceStatus());
 
@@ -57,6 +64,7 @@ export function App() {
       setCards(data.cards);
       setProgressMap(data.progressMap);
       setSessionLogs(data.sessionLogs);
+      setErrorLogs(data.errorLogs);
       setSettings(data.settings);
       setLoadError(null);
     } catch (err) {
@@ -69,7 +77,6 @@ export function App() {
   useEffect(() => {
     void refreshData();
     const unsub = subscribeVoicesChanged(() => setVoiceStatus(getVoiceStatus()));
-    // Re-check after a short delay on mobile Safari where voices load lazily
     const t = window.setTimeout(() => setVoiceStatus(getVoiceStatus()), 500);
     return () => {
       unsub();
@@ -93,7 +100,6 @@ export function App() {
   );
 
   const eveningDeck = useMemo(() => {
-    // Prioritize today's queue, then append other cards so the 30m commute always has plenty to listen to
     const queuedIds = new Set(studyQueueResult.queue.map((c) => c.id));
     const rest = cards.filter((c) => !queuedIds.has(c.id));
     return [...studyQueueResult.queue, ...rest];
@@ -123,13 +129,38 @@ export function App() {
     });
   };
 
-  const handleMissDrillCard = async (cardId: string) => {
-    const boosted = await boostCardFromDrill(cardId);
+  const handleRecordError = async (
+    cardId: string,
+    errorTag: ErrorTag,
+    source: 'drill' | 'review',
+  ) => {
+    const evt = await recordErrorEvent({ card_id: cardId, error_tag: errorTag, source });
+    setErrorLogs((prev) => [evt, ...prev]);
+  };
+
+  const handleMissDrillCard = async (cardId: string, errorTag: ErrorTag) => {
+    const [boosted] = await Promise.all([
+      boostCardFromDrill(cardId),
+      handleRecordError(cardId, errorTag, 'drill'),
+    ]);
     setProgressMap((prev) => {
       const next = new Map(prev);
       next.set(cardId, boosted);
       return next;
     });
+  };
+
+  const handleStartTargetedSession = () => {
+    const { cards: selected, focusTags } = selectTargetedMiniSessionCards(
+      cards,
+      errorLogs,
+      progressMap,
+      5,
+    );
+    const label = focusTags.map((t) => ERROR_TAG_META[t].short).join(' · ');
+    setTargetedQueue(selected);
+    setTargetedTitle(`弱點特訓：${label}`);
+    setActiveSession('targeted');
   };
 
   const handleFinishSession = useCallback(
@@ -204,16 +235,20 @@ export function App() {
   return (
     <div className="min-h-[100dvh] bg-[#0D1117] text-[#F1F5F0]">
       <div className="mx-auto min-h-[100dvh] w-full max-w-[480px] relative">
-        {activeSession === 'morning' ? (
+        {activeSession === 'morning' || activeSession === 'targeted' ? (
           <MorningSession
-            initialQueue={studyQueueResult.queue}
+            initialQueue={
+              activeSession === 'targeted' ? targetedQueue : studyQueueResult.queue
+            }
             progressMap={progressMap}
             showFurigana={settings.show_furigana}
             ttsRate={settings.tts_rate}
+            sessionTitle={activeSession === 'targeted' ? targetedTitle : '主動記憶'}
             onToggleFurigana={() =>
               void handleUpdateSettings({ show_furigana: !settings.show_furigana })
             }
             onRateCard={handleRateCard}
+            onRecordError={(cardId, tag) => handleRecordError(cardId, tag, 'review')}
             onFinishSession={(summary) => handleFinishSession('morning_active', summary)}
             onExit={() => setActiveSession('none')}
           />
@@ -254,6 +289,12 @@ export function App() {
                 cards={cards}
                 showFurigana={settings.show_furigana}
                 ttsRate={settings.tts_rate}
+                guidedVerbMode={settings.verb_drill_guided ?? true}
+                onToggleGuidedMode={() =>
+                  void handleUpdateSettings({
+                    verb_drill_guided: !(settings.verb_drill_guided ?? true),
+                  })
+                }
                 onMissCard={handleMissDrillCard}
               />
             )}
@@ -263,7 +304,9 @@ export function App() {
                 cards={cards}
                 progressMap={progressMap}
                 sessionLogs={sessionLogs}
+                errorLogs={errorLogs}
                 streakDays={streakDays}
+                onStartTargetedSession={handleStartTargetedSession}
               />
             )}
 

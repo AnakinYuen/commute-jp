@@ -1,20 +1,33 @@
 import { useMemo } from 'react';
-import { Flame, Headphones, SunMedium, CheckCircle2, Clock } from 'lucide-react';
+import {
+  AlertCircle,
+  ArrowRight,
+  CheckCircle2,
+  Clock,
+  Flame,
+  Headphones,
+  SunMedium,
+} from 'lucide-react';
+import { summarizeErrorTags } from '../lib/errors';
 import { getLocalDateKey } from '../lib/srs';
-import type { Card, SessionLog, SRSProgress } from '../types';
+import type { Card, ErrorEvent, SessionLog, SRSProgress } from '../types';
 
 interface ProgressViewProps {
   cards: Card[];
   progressMap: Map<string, SRSProgress>;
   sessionLogs: SessionLog[];
+  errorLogs: ErrorEvent[];
   streakDays: number;
+  onStartTargetedSession: () => void;
 }
 
 export function ProgressView({
   cards,
   progressMap,
   sessionLogs,
+  errorLogs,
   streakDays,
+  onStartTargetedSession,
 }: ProgressViewProps) {
   const mastery = useMemo(() => {
     let review = 0;
@@ -36,6 +49,8 @@ export function ProgressView({
     () => sessionLogs.reduce((sum, l) => sum + l.cards_reviewed, 0),
     [sessionLogs],
   );
+
+  const topErrors = useMemo(() => summarizeErrorTags(errorLogs, 2), [errorLogs]);
 
   const last7Days = useMemo(() => {
     const days: Array<{ key: string; label: string; morning: number; evening: number }> = [];
@@ -59,10 +74,7 @@ export function ProgressView({
     return days;
   }, [sessionLogs]);
 
-  const maxDayTotal = Math.max(
-    10,
-    ...last7Days.map((d) => d.morning + d.evening),
-  );
+  const maxDayTotal = Math.max(10, ...last7Days.map((d) => d.morning + d.evening));
 
   return (
     <div className="flex flex-col gap-5 px-4 pt-safe pb-28">
@@ -96,6 +108,57 @@ export function ProgressView({
           <div className="text-xl font-bold tabular-nums text-[#F1F5F0]">{totalReviewed}</div>
           <div className="text-[11px] text-[#8490A0]">累計溫習</div>
         </div>
+      </section>
+
+      {/* Compact Weakness Diagnosis Card */}
+      <section className="surface-card rounded-3xl p-5 space-y-3.5">
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <AlertCircle className="h-4 w-4 text-[#E87A4A]" />
+            <h2 className="text-sm font-semibold text-[#F1F5F0]">弱點診斷</h2>
+          </div>
+          <span className="text-[11px] text-[#8490A0] tabular-nums">
+            累計 {errorLogs.length} 次錯誤
+          </span>
+        </div>
+
+        {topErrors.length === 0 ? (
+          <p className="text-xs leading-relaxed text-[#8490A0]">
+            暫時未有錯誤紀錄。做幾題動詞分類或對比題之後，呢度會自動整理你最易錯嘅 2 個重點，方便針對式特訓。
+          </p>
+        ) : (
+          <div className="space-y-2.5">
+            {topErrors.map((item) => (
+              <div
+                key={item.tag}
+                className="rounded-2xl bg-[#0D1117]/65 border border-white/8 px-3.5 py-2.5"
+              >
+                <div className="flex items-center justify-between mb-1">
+                  <span
+                    className="text-xs font-semibold"
+                    style={{ color: item.meta.color }}
+                  >
+                    {item.meta.label}
+                  </span>
+                  <span className="text-xs font-semibold tabular-nums text-[#F1F5F0]">
+                    {item.count} 次
+                  </span>
+                </div>
+                <p className="text-[11px] leading-relaxed text-[#9AA6B6]">{item.meta.tip}</p>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <button
+          id="start-targeted-session-btn"
+          type="button"
+          onClick={onStartTargetedSession}
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-2xl bg-[#E87A4A] text-sm font-semibold text-[#0D1117] active:scale-[0.98]"
+        >
+          <span>{topErrors.length > 0 ? '特訓呢類弱點（5 張）' : '陷阱題熱身特訓（5 張）'}</span>
+          <ArrowRight className="h-4 w-4" />
+        </button>
       </section>
 
       {/* Mastery distribution */}

@@ -1,9 +1,12 @@
 import Dexie, { type EntityTable } from 'dexie';
+import seedGrammarRaw from '../data/seed_stage1_grammar_drills.json';
 import seedDataRaw from '../data/seed_stage1.json';
 import type {
   AppSettings,
   BackupPayload,
   Card,
+  ErrorEvent,
+  ErrorTag,
   SessionLog,
   SessionMode,
   SRSProgress,
@@ -11,13 +14,16 @@ import type {
 import { DEFAULT_SETTINGS } from '../types';
 import { boostCardPriority, createInitialProgress, getLocalDateKey } from './srs';
 
-const SEED_CARDS = seedDataRaw as Card[];
+const BASE_SEED_CARDS = seedDataRaw as Card[];
+const GRAMMAR_DRILL_CARDS = seedGrammarRaw as Card[];
+const ALL_SEED_CARDS: Card[] = [...BASE_SEED_CARDS, ...GRAMMAR_DRILL_CARDS];
 
 export class CommuteJPDatabase extends Dexie {
   cards!: EntityTable<Card, 'id'>;
   srs_progress!: EntityTable<SRSProgress, 'card_id'>;
   session_logs!: EntityTable<SessionLog, 'id'>;
   settings!: EntityTable<AppSettings, 'id'>;
+  error_logs!: EntityTable<ErrorEvent, 'id'>;
 
   constructor() {
     super('commute_jp_db');
@@ -27,46 +33,66 @@ export class CommuteJPDatabase extends Dexie {
       session_logs: 'id, date, mode',
       settings: 'id',
     });
+    // Non-destructive v2 migration adding error taxonomy log table
+    this.version(2).stores({
+      cards: 'id, type, level',
+      srs_progress: 'card_id, state, due_at',
+      session_logs: 'id, date, mode',
+      settings: 'id',
+      error_logs: 'id, card_id, error_tag, created_at',
+    });
   }
 }
 
 export const db = new CommuteJPDatabase();
 
+/**
+ * Safely seeds initial cards and idempotently merges newly added Stage 1
+ * grammar drill cards on existing installs without overwriting user progress.
+ */
 export async function ensureDatabaseSeeded(): Promise<void> {
-  const cardCount = await db.cards.count();
-  if (cardCount === 0) {
-    const now = new Date();
-    await db.transaction('rw', db.cards, db.srs_progress, db.settings, async () => {
-      await db.cards.bulkPut(SEED_CARDS);
-      const initialProgress = SEED_CARDS.map((card) => createInitialProgress(card.id, now));
-      await db.srs_progress.bulkPut(initialProgress);
-      const existingSettings = await db.settings.get('default');
-      if (!existingSettings) {
-        await db.settings.put(DEFAULT_SETTINGS);
-      }
-    });
-    return;
-  }
+  const now = new Date();
 
-  // Ensure settings record always exists even after partial imports
-  const existingSettings = await db.settings.get('default');
-  if (!existingSettings) {
-    await db.settings.put(DEFAULT_SETTINGS);
-  }
+  await db.transaction('rw', db.cards, db.srs_progress, db.settings, async () => {
+    const existingIds = new Set((await db.cards.toCollection().primaryKeys()) as string[]);
+    const missingCards = ALL_SEED_CARDS.filter((card) => !existingIds.has(card.id));
+
+    if (missingCards.length > 0) {
+      await db.cards.bulkPut(missingCards);
+      const progressIds = new Set(
+        (await db.srs_progress.toCollection().primaryKeys()) as string[],
+      );
+      const missingProgress = missingCards
+        .filter((card) => !progressIds.has(card.id))
+        .map((card) => createInitialProgress(card.id, now));
+      if (missingProgress.length > 0) {
+        await db.srs_progress.bulkPut(missingProgress);
+      }
+    }
+
+    const existingSettings = await db.settings.get('default');
+    if (!existingSettings) {
+      await db.settings.put(DEFAULT_SETTINGS);
+    } else if (existingSettings.verb_drill_guided === undefined) {
+      await db.settings.put({ ...DEFAULT_SETTINGS, ...existingSettings, id: 'default' });
+    }
+  });
 }
 
 export async function loadAllData(): Promise<{
   cards: Card[];
   progressMap: Map<string, SRSProgress>;
   sessionLogs: SessionLog[];
+  errorLogs: ErrorEvent[];
   settings: AppSettings;
 }> {
   await ensureDatabaseSeeded();
 
-  const [cards, progressList, sessionLogs, settingsRecord] = await Promise.all([
+  const [cards, progressList, sessionLogs, errorLogs, settingsRecord] = await Promise.all([
     db.cards.toArray(),
     db.srs_progress.toArray(),
     db.session_logs.toArray(),
+    db.error_logs.toArray(),
     db.settings.get('default'),
   ]);
 
@@ -90,12 +116,14 @@ export async function loadAllData(): Promise<{
   }
 
   sessionLogs.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.id < b.id ? 1 : -1));
+  errorLogs.sort((a, b) => (a.created_at < b.created_at ? 1 : -1));
 
   return {
     cards,
     progressMap,
     sessionLogs,
-    settings: settingsRecord ?? DEFAULT_SETTINGS,
+    errorLogs,
+    settings: { ...DEFAULT_SETTINGS, ...(settingsRecord ?? {}) },
   };
 }
 
@@ -111,9 +139,27 @@ export async function boostCardFromDrill(cardId: string): Promise<SRSProgress> {
   return boosted;
 }
 
-export async function updateSettings(patch: Partial<Omit<AppSettings, 'id'>>): Promise<AppSettings> {
+export async function recordErrorEvent(input: {
+  card_id: string;
+  error_tag: ErrorTag;
+  source: 'drill' | 'review';
+}): Promise<ErrorEvent> {
+  const evt: ErrorEvent = {
+    id: `err-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+    card_id: input.card_id,
+    error_tag: input.error_tag,
+    created_at: new Date().toISOString(),
+    source: input.source,
+  };
+  await db.error_logs.put(evt);
+  return evt;
+}
+
+export async function updateSettings(
+  patch: Partial<Omit<AppSettings, 'id'>>,
+): Promise<AppSettings> {
   const current = (await db.settings.get('default')) ?? DEFAULT_SETTINGS;
-  const next: AppSettings = { ...current, ...patch, id: 'default' };
+  const next: AppSettings = { ...DEFAULT_SETTINGS, ...current, ...patch, id: 'default' };
   await db.settings.put(next);
   return next;
 }
@@ -137,27 +183,33 @@ export async function recordSessionLog(input: {
 }
 
 export async function exportBackup(): Promise<BackupPayload> {
-  const [cards, srs_progress, session_logs, settings] = await Promise.all([
+  const [cards, srs_progress, session_logs, error_logs, settings] = await Promise.all([
     db.cards.toArray(),
     db.srs_progress.toArray(),
     db.session_logs.toArray(),
+    db.error_logs.toArray(),
     db.settings.get('default'),
   ]);
 
   return {
-    version: 1,
+    version: 2,
     exported_at: new Date().toISOString(),
     cards,
     srs_progress,
     session_logs,
-    settings: settings ?? DEFAULT_SETTINGS,
+    error_logs,
+    settings: { ...DEFAULT_SETTINGS, ...(settings ?? {}) },
   };
 }
 
 function isValidCard(obj: unknown): obj is Card {
   if (!obj || typeof obj !== 'object') return false;
   const c = obj as Record<string, unknown>;
-  const validType = c.type === 'vocab' || c.type === 'verb_conjugation' || c.type === 'grammar_particle';
+  const validType =
+    c.type === 'vocab' ||
+    c.type === 'verb_conjugation' ||
+    c.type === 'grammar_particle' ||
+    c.type === 'adj_noun_tense';
   const validLevel = c.level === 'N5' || c.level === 'N4';
   return (
     typeof c.id === 'string' &&
@@ -174,9 +226,9 @@ function isValidCard(obj: unknown): obj is Card {
 }
 
 /**
- * Supports importing either:
- * 1. A full backup JSON exported from this app (restores cards, SRS, logs, settings)
- * 2. A raw JSON array of Stage 1/N4 Card objects (merges/upserts new cards without wiping progress!)
+ * Supports importing:
+ * 1. Full backup JSON v1 or v2 (restores cards, SRS, logs, settings, optional error_logs)
+ * 2. Raw JSON array of Card objects (merges/upserts new cards without wiping progress)
  */
 export async function importBackupOrCards(rawJson: string): Promise<{
   mode: 'backup' | 'cards';
@@ -218,50 +270,67 @@ export async function importBackupOrCards(rawJson: string): Promise<{
     throw new Error('備份檔入面冇有效嘅卡片。');
   }
 
-  await db.transaction('rw', db.cards, db.srs_progress, db.session_logs, db.settings, async () => {
-    await db.cards.clear();
-    await db.cards.bulkPut(validCards);
+  await db.transaction(
+    'rw',
+    db.cards,
+    db.srs_progress,
+    db.session_logs,
+    db.error_logs,
+    db.settings,
+    async () => {
+      await db.cards.clear();
+      await db.cards.bulkPut(validCards);
 
-    await db.srs_progress.clear();
-    if (Array.isArray(payload.srs_progress) && payload.srs_progress.length > 0) {
-      await db.srs_progress.bulkPut(payload.srs_progress);
-    } else {
-      await db.srs_progress.bulkPut(validCards.map((c) => createInitialProgress(c.id, now)));
-    }
+      await db.srs_progress.clear();
+      if (Array.isArray(payload.srs_progress) && payload.srs_progress.length > 0) {
+        await db.srs_progress.bulkPut(payload.srs_progress);
+      } else {
+        await db.srs_progress.bulkPut(validCards.map((c) => createInitialProgress(c.id, now)));
+      }
 
-    await db.session_logs.clear();
-    if (Array.isArray(payload.session_logs) && payload.session_logs.length > 0) {
-      await db.session_logs.bulkPut(payload.session_logs);
-    }
+      await db.session_logs.clear();
+      if (Array.isArray(payload.session_logs) && payload.session_logs.length > 0) {
+        await db.session_logs.bulkPut(payload.session_logs);
+      }
 
-    if (payload.settings && typeof payload.settings === 'object') {
-      await db.settings.put({
-        ...DEFAULT_SETTINGS,
-        ...payload.settings,
-        id: 'default',
-      });
-    }
-  });
+      // Preserve compatibility with v1 backups where error_logs is absent
+      await db.error_logs.clear();
+      if (Array.isArray(payload.error_logs) && payload.error_logs.length > 0) {
+        await db.error_logs.bulkPut(payload.error_logs);
+      }
+
+      if (payload.settings && typeof payload.settings === 'object') {
+        await db.settings.put({
+          ...DEFAULT_SETTINGS,
+          ...payload.settings,
+          id: 'default',
+        });
+      }
+    },
+  );
 
   return { mode: 'backup', cardsImported: validCards.length };
 }
 
 export async function resetAllProgress(): Promise<void> {
   const now = new Date();
-  await db.transaction('rw', db.cards, db.srs_progress, db.session_logs, async () => {
+  await db.transaction('rw', db.cards, db.srs_progress, db.session_logs, db.error_logs, async () => {
     const cards = await db.cards.toArray();
     await db.srs_progress.clear();
     await db.srs_progress.bulkPut(cards.map((c) => createInitialProgress(c.id, now)));
     await db.session_logs.clear();
+    await db.error_logs.clear();
   });
 }
 
-export function computeNewIntroducedToday(progressMap: Map<string, SRSProgress>, todayKey: string): number {
+export function computeNewIntroducedToday(
+  progressMap: Map<string, SRSProgress>,
+  todayKey: string,
+): number {
   let count = 0;
   for (const p of progressMap.values()) {
     if (!p.last_reviewed_at) continue;
     const reviewedKey = getLocalDateKey(new Date(p.last_reviewed_at));
-    // Approximate new cards first introduced today: reviewed today and still in learning/first rep or interval <= 4
     if (reviewedKey === todayKey && p.repetitions <= 1 && p.lapses === 0) {
       count++;
     }
@@ -277,7 +346,6 @@ export function computeStreakDays(sessionLogs: SessionLog[], today: Date = new D
 
   let streak = 0;
   const cursor = new Date(today.getFullYear(), today.getMonth(), today.getDate());
-  // Allow streak to stay alive if user hasn't reviewed today yet but reviewed yesterday
   if (!activeDates.has(getLocalDateKey(cursor))) {
     cursor.setDate(cursor.getDate() - 1);
   }

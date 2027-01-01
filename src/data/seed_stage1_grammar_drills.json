@@ -1,0 +1,1164 @@
+[
+  {
+    "id": "verb-la-01",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "切る",
+    "kana": "きる",
+    "meaning_zh": "剪／切",
+    "example_ja": "パンを 小さく 切って ください。",
+    "example_kana": "パンを ちいさく きって ください。",
+    "example_zh": "唔該將個麵包切細啲。",
+    "conjugation_meta": {
+      "group": 1,
+      "dictionary_form": "切る",
+      "target_form": "te",
+      "is_lookalike": true,
+      "masu_hint_zh": "雖然睇落似「-iru」，但ます形係「切ります」（ri 音），所以係 1 類！（注意同 2 類「着る→着ます」區分）"
+    }
+  },
+  {
+    "id": "verb-la-02",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "入る",
+    "kana": "はいる",
+    "meaning_zh": "入（門／房／站）",
+    "example_ja": "改札を 入って 右へ 行きます。",
+    "example_kana": "かいさつを はいって みぎへ いきます。",
+    "example_zh": "入閘之後向右行。",
+    "conjugation_meta": {
+      "group": 1,
+      "dictionary_form": "入る",
+      "target_form": "te",
+      "is_lookalike": true,
+      "masu_hint_zh": "ます形係「入ります」（唔係 はいます）→ 假裝 2 類嘅 1 類動詞！"
+    }
+  },
+  {
+    "id": "verb-la-03",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "走る",
+    "kana": "はしる",
+    "meaning_zh": "跑／行駛",
+    "example_ja": "電車が 来たから 走って 乗りました。",
+    "example_kana": "でんしゃが きたから はしって のりました。",
+    "example_zh": "班車嚟緊，所以我跑去搭咗。",
+    "conjugation_meta": {
+      "group": 1,
+      "dictionary_form": "走る",
+      "target_form": "te",
+      "is_lookalike": true,
+      "masu_hint_zh": "雖然結尾係「-iru」，但ます形係「走ります」→ 1 類（促音便 走って）！"
+    }
+  },
+  {
+    "id": "verb-la-04",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "知る",
+    "kana": "しる",
+    "meaning_zh": "知／認識",
+    "example_ja": "この 駅を 知って いますか。",
+    "example_kana": "この えきを しって いますか。",
+    "example_zh": "你識唔識呢個站？",
+    "conjugation_meta": {
+      "group": 1,
+      "dictionary_form": "知る",
+      "target_form": "nai",
+      "is_lookalike": true,
+      "masu_hint_zh": "ます形係「知ります」→ 1 類！所以否定係「知らない」（唔係「知ない」）。"
+    }
+  },
+  {
+    "id": "verb-la-05",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "要る",
+    "kana": "いる",
+    "meaning_zh": "需要（唔同「いる＝在」）",
+    "example_ja": "今日は 傘が 要らないと 思います。",
+    "example_kana": "きょうは かさが いらないと おもいます。",
+    "example_zh": "我諗今日唔使帶遮。",
+    "conjugation_meta": {
+      "group": 1,
+      "dictionary_form": "要る",
+      "target_form": "nai",
+      "is_lookalike": true,
+      "masu_hint_zh": "「要る（需要）」ます形係「要ります」→ 1 類「要らない」；2 類「いる（喺度）」先係「いません」。"
+    }
+  },
+  {
+    "id": "verb-la-06",
+    "type": "verb_conjugation",
+    "level": "N5",
+    "japanese": "しゃべる",
+    "kana": "しゃべる",
+    "meaning_zh": "傾計／講嘢",
+    "example_ja": "電車の中で 大きく しゃべらないで ください。",
+    "example_kana": "でんしゃのなかで おおきく しゃべらないで ください。",
+    "example_zh": "唔好喺地鐵入面咁大聲傾計。",
+    "conjugation_meta": {
+      "group": 1,
+      "dictionary_form": "しゃべる",
+      "target_form": "te",
+      "is_lookalike": true,
+      "masu_hint_zh": "雖然結尾係「-eru」，但ます形係「しゃべります」→ 1 類（しゃべって）！"
+    }
+  },
+  {
+    "id": "adj-i-01",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "暑い",
+    "kana": "あつい",
+    "meaning_zh": "熱（天氣）",
+    "example_ja": "昨日は とても 暑かったです。",
+    "example_kana": "きのうは とても あつかったです。",
+    "example_zh": "尋日真係好熱。",
+    "adj_noun_meta": {
+      "pos": "i_adj",
+      "tenses": {
+        "present_aff": "暑いです",
+        "present_neg": "暑くないです",
+        "past_aff": "暑かったです",
+        "past_neg": "暑くなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "あついです",
+        "present_neg": "あつくないです",
+        "past_aff": "あつかったです",
+        "past_neg": "あつくなかったです"
+      },
+      "one_line_rule_zh": "い形容詞：去尾字「い」再加 くない／かった／くなかった。"
+    }
+  },
+  {
+    "id": "adj-i-02",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "寒い",
+    "kana": "さむい",
+    "meaning_zh": "凍（天氣）",
+    "example_ja": "今日は あまり 寒くないです。",
+    "example_kana": "きょうは あまり さむくないです。",
+    "example_zh": "今日唔係太凍。",
+    "adj_noun_meta": {
+      "pos": "i_adj",
+      "tenses": {
+        "present_aff": "寒いです",
+        "present_neg": "寒くないです",
+        "past_aff": "寒かったです",
+        "past_neg": "寒くなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "さむいです",
+        "present_neg": "さむくないです",
+        "past_aff": "さむかったです",
+        "past_neg": "さむくなかったです"
+      }
+    }
+  },
+  {
+    "id": "adj-i-03",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "高い",
+    "kana": "たかい",
+    "meaning_zh": "貴／高",
+    "example_ja": "あの 店の コーヒーは 高くなかったです。",
+    "example_kana": "あの みせの コーヒーは たかくなかったです。",
+    "example_zh": "嗰間舖嘅咖啡唔算貴。",
+    "adj_noun_meta": {
+      "pos": "i_adj",
+      "tenses": {
+        "present_aff": "高いです",
+        "present_neg": "高くないです",
+        "past_aff": "高かったです",
+        "past_neg": "高くなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "たかいです",
+        "present_neg": "たかくないです",
+        "past_aff": "たかかったです",
+        "past_neg": "たかくなかったです"
+      }
+    }
+  },
+  {
+    "id": "adj-i-04",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "安い",
+    "kana": "やすい",
+    "meaning_zh": "平（價錢）",
+    "example_ja": "この お弁当は 安かったです。",
+    "example_kana": "この おべんとうは やすかったです。",
+    "example_zh": "呢個飯盒好抵／好平。",
+    "adj_noun_meta": {
+      "pos": "i_adj",
+      "tenses": {
+        "present_aff": "安いです",
+        "present_neg": "安くないです",
+        "past_aff": "安かったです",
+        "past_neg": "安くなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "やすいです",
+        "present_neg": "やすくないです",
+        "past_aff": "やすかったです",
+        "past_neg": "やすくなかったです"
+      }
+    }
+  },
+  {
+    "id": "adj-i-05",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "新しい",
+    "kana": "あたらしい",
+    "meaning_zh": "新",
+    "example_ja": "新しい 駅が とても 便利です。",
+    "example_kana": "あたらしい えきが とても べんりです。",
+    "example_zh": "新開嗰個站好方便。",
+    "adj_noun_meta": {
+      "pos": "i_adj",
+      "tenses": {
+        "present_aff": "新しいです",
+        "present_neg": "新しくないです",
+        "past_aff": "新しかったです",
+        "past_neg": "新しくなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "あたらしいです",
+        "present_neg": "あたらしくないです",
+        "past_aff": "あたらしかったです",
+        "past_neg": "あたらしくなかったです"
+      }
+    }
+  },
+  {
+    "id": "adj-i-06",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "古い",
+    "kana": "ふるい",
+    "meaning_zh": "舊",
+    "example_ja": "この 建物は あまり 古くないです。",
+    "example_kana": "この たてものは あまり ふるくないです。",
+    "example_zh": "呢座樓唔係太舊。",
+    "adj_noun_meta": {
+      "pos": "i_adj",
+      "tenses": {
+        "present_aff": "古いです",
+        "present_neg": "古くないです",
+        "past_aff": "古かったです",
+        "past_neg": "古くなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "ふるいです",
+        "present_neg": "ふるくないです",
+        "past_aff": "ふるかったです",
+        "past_neg": "ふるくなかったです"
+      }
+    }
+  },
+  {
+    "id": "adj-i-07",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "大きい",
+    "kana": "おおきい",
+    "meaning_zh": "大",
+    "example_ja": "前の 部屋は 大きくなかったです。",
+    "example_kana": "まえの へやは おおきくなかったです。",
+    "example_zh": "以前間房唔係好大。",
+    "adj_noun_meta": {
+      "pos": "i_adj",
+      "tenses": {
+        "present_aff": "大きいです",
+        "present_neg": "大きくないです",
+        "past_aff": "大きかったです",
+        "past_neg": "大きくなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "おおきいです",
+        "present_neg": "おおきくないです",
+        "past_aff": "おおきかったです",
+        "past_neg": "おおきくなかったです"
+      }
+    }
+  },
+  {
+    "id": "adj-i-08",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "小さい",
+    "kana": "ちいさい",
+    "meaning_zh": "細",
+    "example_ja": "かばんが 小さかったです。",
+    "example_kana": "かばんが ちいさかったです。",
+    "example_zh": "個袋之前太細。",
+    "adj_noun_meta": {
+      "pos": "i_adj",
+      "tenses": {
+        "present_aff": "小さいです",
+        "present_neg": "小さくないです",
+        "past_aff": "小さかったです",
+        "past_neg": "小さくなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "ちいさいです",
+        "present_neg": "ちいさくないです",
+        "past_aff": "ちいさかったです",
+        "past_neg": "ちいさくなかったです"
+      }
+    }
+  },
+  {
+    "id": "adj-i-09",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "早い",
+    "kana": "はやい",
+    "meaning_zh": "早／快",
+    "example_ja": "今朝は いつもより 早かったです。",
+    "example_kana": "けさは いつもより はやかったです。",
+    "example_zh": "今朝比平時早咗。",
+    "adj_noun_meta": {
+      "pos": "i_adj",
+      "tenses": {
+        "present_aff": "早いです",
+        "present_neg": "早くないです",
+        "past_aff": "早かったです",
+        "past_neg": "早くなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "はやいです",
+        "present_neg": "はやくないです",
+        "past_aff": "はやかったです",
+        "past_neg": "はやくなかったです"
+      }
+    }
+  },
+  {
+    "id": "adj-i-10",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "遅い",
+    "kana": "おそい",
+    "meaning_zh": "遲／慢",
+    "example_ja": "昨日の バスは 遅くなかったです。",
+    "example_kana": "きのうの バスは おそくなかったです。",
+    "example_zh": "尋日架巴士冇遲到。",
+    "adj_noun_meta": {
+      "pos": "i_adj",
+      "tenses": {
+        "present_aff": "遅いです",
+        "present_neg": "遅くないです",
+        "past_aff": "遅かったです",
+        "past_neg": "遅くなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "おそいです",
+        "present_neg": "おそくないです",
+        "past_aff": "おそかったです",
+        "past_neg": "おそくなかったです"
+      }
+    }
+  },
+  {
+    "id": "adj-i-11",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "おいしい",
+    "kana": "おいしい",
+    "meaning_zh": "好食",
+    "example_ja": "晩ごはんは とても おいしかったです。",
+    "example_kana": "ばんごはんは とても おいしかったです。",
+    "example_zh": "餐晚飯好好食。",
+    "adj_noun_meta": {
+      "pos": "i_adj",
+      "tenses": {
+        "present_aff": "おいしいです",
+        "present_neg": "おいしくないです",
+        "past_aff": "おいしかったです",
+        "past_neg": "おいしくなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "おいしいです",
+        "present_neg": "おいしくないです",
+        "past_aff": "おいしかったです",
+        "past_neg": "おいしくなかったです"
+      }
+    }
+  },
+  {
+    "id": "adj-i-12",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "楽しい",
+    "kana": "たのしい",
+    "meaning_zh": "開心／好玩",
+    "example_ja": "旅行は とても 楽しかったです。",
+    "example_kana": "りょこうは とても たのしかったです。",
+    "example_zh": "個旅行好好玩。",
+    "adj_noun_meta": {
+      "pos": "i_adj",
+      "tenses": {
+        "present_aff": "楽しいです",
+        "present_neg": "楽しくないです",
+        "past_aff": "楽しかったです",
+        "past_neg": "楽しくなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "たのしいです",
+        "present_neg": "たのしくないです",
+        "past_aff": "たのしかったです",
+        "past_neg": "たのしくなかったです"
+      }
+    }
+  },
+  {
+    "id": "adj-i-13",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "忙しい",
+    "kana": "いそがしい",
+    "meaning_zh": "忙",
+    "example_ja": "今週は 先週ほど 忙しくなかったです。",
+    "example_kana": "こんしゅうは せんしゅうほど いそがしくなかったです。",
+    "example_zh": "呢個禮拜冇上星期咁忙。",
+    "adj_noun_meta": {
+      "pos": "i_adj",
+      "tenses": {
+        "present_aff": "忙しいです",
+        "present_neg": "忙しくないです",
+        "past_aff": "忙しかったです",
+        "past_neg": "忙しくなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "いそがしいです",
+        "present_neg": "いそがしくないです",
+        "past_aff": "いそがしかったです",
+        "past_neg": "いそがしくなかったです"
+      }
+    }
+  },
+  {
+    "id": "adj-i-14",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "難しい",
+    "kana": "むずかしい",
+    "meaning_zh": "難",
+    "example_ja": "昨日の テストは 難しくなかったです。",
+    "example_kana": "きのうの テストは むずかしくなかったです。",
+    "example_zh": "尋日個測驗唔係好難。",
+    "adj_noun_meta": {
+      "pos": "i_adj",
+      "tenses": {
+        "present_aff": "難しいです",
+        "present_neg": "難しくないです",
+        "past_aff": "難しかったです",
+        "past_neg": "難しくなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "むずかしいです",
+        "present_neg": "むずかしくないです",
+        "past_aff": "むずかしかったです",
+        "past_neg": "むずかしくなかったです"
+      }
+    }
+  },
+  {
+    "id": "adj-i-15",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "いい",
+    "kana": "いい",
+    "meaning_zh": "好（例外變化）",
+    "example_ja": "今日は 天気が よくなかったです。",
+    "example_kana": "きょうは てんきが よくなかったです。",
+    "example_zh": "今日天氣唔係幾好。",
+    "adj_noun_meta": {
+      "pos": "i_adj",
+      "is_trap": true,
+      "trap_note_zh": "超級例外：「いい」變化時全部要先變返「よ-」（よくない／よかった／よくなかった），千祈唔好講「いくない」！",
+      "tenses": {
+        "present_aff": "いいです",
+        "present_neg": "よくないです",
+        "past_aff": "よかったです",
+        "past_neg": "よくなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "いいです",
+        "present_neg": "よくないです",
+        "past_aff": "よかったです",
+        "past_neg": "よくなかったです"
+      },
+      "one_line_rule_zh": "例外い形容詞：「いい」除肯定現在外，全部用詞幹「よ」變化。"
+    }
+  },
+  {
+    "id": "adj-na-01",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "きれい",
+    "kana": "きれい",
+    "meaning_zh": "靚／乾淨（陷阱な形！）",
+    "example_ja": "あの 部屋は あまり きれいじゃなかったです。",
+    "example_kana": "あの へやは あまり きれいじゃなかったです。",
+    "example_zh": "嗰間房之前唔係好乾淨。",
+    "adj_noun_meta": {
+      "pos": "na_adj",
+      "is_trap": true,
+      "trap_note_zh": "頭號陷阱！「きれい」雖然「い」結尾，但佢係【な形容詞】！否定過去係「きれいじゃなかったです」（絕唔係 きれいくなかった）！",
+      "tenses": {
+        "present_aff": "きれいです",
+        "present_neg": "きれいじゃないです",
+        "past_aff": "きれいでした",
+        "past_neg": "きれいじゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "きれいです",
+        "present_neg": "きれいじゃないです",
+        "past_aff": "きれいでした",
+        "past_neg": "きれいじゃなかったです"
+      },
+      "one_line_rule_zh": "な形容詞（同名詞）：配 じゃない／でした／じゃなかった。"
+    }
+  },
+  {
+    "id": "adj-na-02",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "嫌い",
+    "kana": "きらい",
+    "meaning_zh": "唔鍾意／討厭（陷阱な形！）",
+    "example_ja": "昔は コーヒーが 嫌いじゃなかったです。",
+    "example_kana": "むかしは コーヒーが きらいじゃなかったです。",
+    "example_zh": "以前我唔係討厭咖啡嘅。",
+    "adj_noun_meta": {
+      "pos": "na_adj",
+      "is_trap": true,
+      "trap_note_zh": "頭號陷阱！「嫌い（きらい）」雖然有「い」尾，但係【な形容詞】！唔好用 くなかった，要用 嫌いじゃなかったです。",
+      "tenses": {
+        "present_aff": "嫌いです",
+        "present_neg": "嫌いじゃないです",
+        "past_aff": "嫌いでした",
+        "past_neg": "嫌いじゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "きらいです",
+        "present_neg": "きらいじゃないです",
+        "past_aff": "きらいでした",
+        "past_neg": "きらいじゃなかったです"
+      },
+      "one_line_rule_zh": "「い」尾陷阱：「嫌い・きれい」都要跟 な形容詞／名詞 變化！"
+    }
+  },
+  {
+    "id": "adj-na-03",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "有名",
+    "kana": "ゆうめい",
+    "meaning_zh": "出名（陷阱な形！）",
+    "example_ja": "その 店は 去年まで 有名じゃなかったです。",
+    "example_kana": "その みせは きょねんまで ゆうめいじゃなかったです。",
+    "example_zh": "嗰間舖頭直到舊年都唔係好出名。",
+    "adj_noun_meta": {
+      "pos": "na_adj",
+      "is_trap": true,
+      "trap_note_zh": "注意！「有名（ゆうめい）」讀音尾係「い」，但漢字唔係送假名 い，係【な形容詞】→ 有名じゃなかったです！",
+      "tenses": {
+        "present_aff": "有名です",
+        "present_neg": "有名じゃないです",
+        "past_aff": "有名でした",
+        "past_neg": "有名じゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "ゆうめいです",
+        "present_neg": "ゆうめいじゃないです",
+        "past_aff": "ゆうめいでした",
+        "past_neg": "ゆうめいじゃなかったです"
+      },
+      "one_line_rule_zh": "漢字詞「有名」屬 な形容詞：否定／過去跟名詞規則變。"
+    }
+  },
+  {
+    "id": "adj-na-04",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "好き",
+    "kana": "すき",
+    "meaning_zh": "鍾意",
+    "example_ja": "子どもの 時 あまり 野菜が 好きじゃなかったです。",
+    "example_kana": "こどもの とき あまり やさいが すきじゃなかったです。",
+    "example_zh": "細個嗰陣唔係幾鍾意食菜。",
+    "adj_noun_meta": {
+      "pos": "na_adj",
+      "tenses": {
+        "present_aff": "好きです",
+        "present_neg": "好きじゃないです",
+        "past_aff": "好きでした",
+        "past_neg": "好きじゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "すきです",
+        "present_neg": "すきじゃないです",
+        "past_aff": "すきでした",
+        "past_neg": "すきじゃなかったです"
+      }
+    }
+  },
+  {
+    "id": "adj-na-05",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "静か",
+    "kana": "しずか",
+    "meaning_zh": "靜／寧靜",
+    "example_ja": "夜の 電車は 静かでした。",
+    "example_kana": "よるの でんしゃは しずかでした。",
+    "example_zh": "夜晚班車好靜。",
+    "adj_noun_meta": {
+      "pos": "na_adj",
+      "tenses": {
+        "present_aff": "静かです",
+        "present_neg": "静かじゃないです",
+        "past_aff": "静かでした",
+        "past_neg": "静かじゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "しずかです",
+        "present_neg": "しずかじゃないです",
+        "past_aff": "しずかでした",
+        "past_neg": "しずかじゃなかったです"
+      }
+    }
+  },
+  {
+    "id": "adj-na-06",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "にぎやか",
+    "kana": "にぎやか",
+    "meaning_zh": "熱鬧",
+    "example_ja": "昨日 この 町は にぎやかでした。",
+    "example_kana": "きのう この まちは にぎやかでした。",
+    "example_zh": "尋日呢度好熱鬧。",
+    "adj_noun_meta": {
+      "pos": "na_adj",
+      "tenses": {
+        "present_aff": "にぎやかです",
+        "present_neg": "にぎやかじゃないです",
+        "past_aff": "にぎやかでした",
+        "past_neg": "にぎやかじゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "にぎやかです",
+        "present_neg": "にぎやかじゃないです",
+        "past_aff": "にぎやかでした",
+        "past_neg": "にぎやかじゃなかったです"
+      }
+    }
+  },
+  {
+    "id": "adj-na-07",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "便利",
+    "kana": "べんり",
+    "meaning_zh": "方便",
+    "example_ja": "昔は 交通が 便利じゃなかったです。",
+    "example_kana": "むかしは こうつうが べんりじゃなかったです。",
+    "example_zh": "以前交通唔算方便。",
+    "adj_noun_meta": {
+      "pos": "na_adj",
+      "tenses": {
+        "present_aff": "便利です",
+        "present_neg": "便利じゃないです",
+        "past_aff": "便利でした",
+        "past_neg": "便利じゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "べんりです",
+        "present_neg": "べんりじゃないです",
+        "past_aff": "べんりでした",
+        "past_neg": "べんりじゃなかったです"
+      }
+    }
+  },
+  {
+    "id": "adj-na-08",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "不便",
+    "kana": "ふべん",
+    "meaning_zh": "唔方便",
+    "example_ja": "雨の 日は バスが 少し 不便です。",
+    "example_kana": "あめの ひは バスが すこし ふべんです。",
+    "example_zh": "落雨嗰陣搭巴士有少少唔方便。",
+    "adj_noun_meta": {
+      "pos": "na_adj",
+      "tenses": {
+        "present_aff": "不便です",
+        "present_neg": "不便じゃないです",
+        "past_aff": "不便でした",
+        "past_neg": "不便じゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "ふべんです",
+        "present_neg": "ふべんじゃないです",
+        "past_aff": "ふべんでした",
+        "past_neg": "ふべんじゃなかったです"
+      }
+    }
+  },
+  {
+    "id": "adj-na-09",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "元気",
+    "kana": "げんき",
+    "meaning_zh": "精神／健康",
+    "example_ja": "昨日は あまり 元気じゃなかったです。",
+    "example_kana": "きのうは あまり げんきじゃなかったです。",
+    "example_zh": "尋日有啲唔係幾精神。",
+    "adj_noun_meta": {
+      "pos": "na_adj",
+      "tenses": {
+        "present_aff": "元気です",
+        "present_neg": "元気じゃないです",
+        "past_aff": "元気でした",
+        "past_neg": "元気じゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "げんきです",
+        "present_neg": "げんきじゃないです",
+        "past_aff": "げんきでした",
+        "past_neg": "げんきじゃなかったです"
+      }
+    }
+  },
+  {
+    "id": "adj-na-10",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "暇",
+    "kana": "ひま",
+    "meaning_zh": "得閒",
+    "example_ja": "先週の 日曜日は 暇でした。",
+    "example_kana": "せんしゅうの にちようびは ひまでした。",
+    "example_zh": "上星期日好得閒。",
+    "adj_noun_meta": {
+      "pos": "na_adj",
+      "tenses": {
+        "present_aff": "暇です",
+        "present_neg": "暇じゃないです",
+        "past_aff": "暇でした",
+        "past_neg": "暇じゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "ひまです",
+        "present_neg": "ひまじゃないです",
+        "past_aff": "ひまでした",
+        "past_neg": "ひまじゃなかったです"
+      }
+    }
+  },
+  {
+    "id": "adj-na-11",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "大丈夫",
+    "kana": "だいじょうぶ",
+    "meaning_zh": "冇事／OK",
+    "example_ja": "その 時間は 大丈夫じゃないです。",
+    "example_kana": "その じかんは だいじょうぶじゃないです。",
+    "example_zh": "嗰個時間唔係幾得。",
+    "adj_noun_meta": {
+      "pos": "na_adj",
+      "tenses": {
+        "present_aff": "大丈夫です",
+        "present_neg": "大丈夫じゃないです",
+        "past_aff": "大丈夫でした",
+        "past_neg": "大丈夫じゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "だいじょうぶです",
+        "present_neg": "だいじょうぶじゃないです",
+        "past_aff": "だいじょうぶでした",
+        "past_neg": "だいじょうぶじゃなかったです"
+      }
+    }
+  },
+  {
+    "id": "adj-na-12",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "親切",
+    "kana": "しんせつ",
+    "meaning_zh": "好人／友善",
+    "example_ja": "駅の 人は とても 親切でした。",
+    "example_kana": "えきの ひとは とても しんせつでした。",
+    "example_zh": "車站職員好好人。",
+    "adj_noun_meta": {
+      "pos": "na_adj",
+      "tenses": {
+        "present_aff": "親切です",
+        "present_neg": "親切じゃないです",
+        "past_aff": "親切でした",
+        "past_neg": "親切じゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "しんせつです",
+        "present_neg": "しんせつじゃないです",
+        "past_aff": "しんせつでした",
+        "past_neg": "しんせつじゃなかったです"
+      }
+    }
+  },
+  {
+    "id": "adj-na-13",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "簡単",
+    "kana": "かんたん",
+    "meaning_zh": "簡單",
+    "example_ja": "この 漢字は 簡単じゃないです。",
+    "example_kana": "この かんじは かんたんじゃないです。",
+    "example_zh": "呢個漢字唔簡單。",
+    "adj_noun_meta": {
+      "pos": "na_adj",
+      "tenses": {
+        "present_aff": "簡単です",
+        "present_neg": "簡単じゃないです",
+        "past_aff": "簡単でした",
+        "past_neg": "簡単じゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "かんたんです",
+        "present_neg": "かんたんじゃないです",
+        "past_aff": "かんたんでした",
+        "past_neg": "かんたんじゃなかったです"
+      }
+    }
+  },
+  {
+    "id": "adj-na-14",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "大変",
+    "kana": "たいへん",
+    "meaning_zh": "辛苦／麻煩",
+    "example_ja": "昨日の 仕事は 大変でした。",
+    "example_kana": "きのうの しごとは たいへんでした。",
+    "example_zh": "尋日份工好辛苦。",
+    "adj_noun_meta": {
+      "pos": "na_adj",
+      "tenses": {
+        "present_aff": "大変です",
+        "present_neg": "大変じゃないです",
+        "past_aff": "大変でした",
+        "past_neg": "大変じゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "たいへんです",
+        "present_neg": "たいへんじゃないです",
+        "past_aff": "たいへんでした",
+        "past_neg": "たいへんじゃなかったです"
+      }
+    }
+  },
+  {
+    "id": "adj-na-15",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "大切",
+    "kana": "たいせつ",
+    "meaning_zh": "重要／寶貴",
+    "example_ja": "時間は とても 大切です。",
+    "example_kana": "じかんは とても たいせつです。",
+    "example_zh": "時間真係好重要。",
+    "adj_noun_meta": {
+      "pos": "na_adj",
+      "tenses": {
+        "present_aff": "大切です",
+        "present_neg": "大切じゃないです",
+        "past_aff": "大切でした",
+        "past_neg": "大切じゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "たいせつです",
+        "present_neg": "たいせつじゃないです",
+        "past_aff": "たいせつでした",
+        "past_neg": "たいせつじゃなかったです"
+      }
+    }
+  },
+  {
+    "id": "noun-01",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "雨",
+    "kana": "あめ",
+    "meaning_zh": "雨（名詞）",
+    "example_ja": "昨日は 雨じゃなかったです。",
+    "example_kana": "きのうは あめじゃなかったです。",
+    "example_zh": "尋日冇落雨。",
+    "adj_noun_meta": {
+      "pos": "noun",
+      "tenses": {
+        "present_aff": "雨です",
+        "present_neg": "雨じゃないです",
+        "past_aff": "雨でした",
+        "past_neg": "雨じゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "あめです",
+        "present_neg": "あめじゃないです",
+        "past_aff": "あめでした",
+        "past_neg": "あめじゃなかったです"
+      },
+      "one_line_rule_zh": "名詞時態同 な形容詞完全一樣：です／じゃない／でした／じゃなかった。"
+    }
+  },
+  {
+    "id": "noun-02",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "休み",
+    "kana": "やすみ",
+    "meaning_zh": "假期／休息日",
+    "example_ja": "昨日は 休みでした。",
+    "example_kana": "きのうは やすみでした。",
+    "example_zh": "尋日放假。",
+    "adj_noun_meta": {
+      "pos": "noun",
+      "tenses": {
+        "present_aff": "休みです",
+        "present_neg": "休みじゃないです",
+        "past_aff": "休みでした",
+        "past_neg": "休みじゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "やすみです",
+        "present_neg": "やすみじゃないです",
+        "past_aff": "やすみでした",
+        "past_neg": "やすみじゃなかったです"
+      }
+    }
+  },
+  {
+    "id": "noun-03",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "学生",
+    "kana": "がくせい",
+    "meaning_zh": "學生",
+    "example_ja": "私は 学生じゃないです。",
+    "example_kana": "わたしは がくせいじゃないです。",
+    "example_zh": "我唔係學生。",
+    "adj_noun_meta": {
+      "pos": "noun",
+      "tenses": {
+        "present_aff": "学生です",
+        "present_neg": "学生じゃないです",
+        "past_aff": "学生でした",
+        "past_neg": "学生じゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "がくせいです",
+        "present_neg": "がくせいじゃないです",
+        "past_aff": "がくせいでした",
+        "past_neg": "がくせいじゃなかったです"
+      }
+    }
+  },
+  {
+    "id": "noun-04",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "会社員",
+    "kana": "かいしゃいん",
+    "meaning_zh": "打工仔／上班族",
+    "example_ja": "去年は 会社員じゃなかったです。",
+    "example_kana": "きょねんは かいしゃいんじゃなかったです。",
+    "example_zh": "舊年我仲未係打工仔。",
+    "adj_noun_meta": {
+      "pos": "noun",
+      "tenses": {
+        "present_aff": "会社員です",
+        "present_neg": "会社員じゃないです",
+        "past_aff": "会社員でした",
+        "past_neg": "会社員じゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "かいしゃいんです",
+        "present_neg": "かいしゃいんじゃないです",
+        "past_aff": "かいしゃいんでした",
+        "past_neg": "かいしゃいんじゃなかったです"
+      }
+    }
+  },
+  {
+    "id": "noun-05",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "月曜日",
+    "kana": "げつようび",
+    "meaning_zh": "星期一",
+    "example_ja": "昨日は 月曜日でした。",
+    "example_kana": "きのうは げつようびでした。",
+    "example_zh": "尋日係星期一。",
+    "adj_noun_meta": {
+      "pos": "noun",
+      "tenses": {
+        "present_aff": "月曜日です",
+        "present_neg": "月曜日じゃないです",
+        "past_aff": "月曜日でした",
+        "past_neg": "月曜日じゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "げつようびです",
+        "present_neg": "げつようびじゃないです",
+        "past_aff": "げつようびでした",
+        "past_neg": "げつようびじゃなかったです"
+      }
+    }
+  },
+  {
+    "id": "noun-06",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "晴れ",
+    "kana": "はれ",
+    "meaning_zh": "好天／晴天",
+    "example_ja": "明日は 晴れじゃないです。",
+    "example_kana": "あしたは はれじゃないです。",
+    "example_zh": "聽日唔係晴天。",
+    "adj_noun_meta": {
+      "pos": "noun",
+      "tenses": {
+        "present_aff": "晴れです",
+        "present_neg": "晴れじゃないです",
+        "past_aff": "晴れでした",
+        "past_neg": "晴れじゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "はれです",
+        "present_neg": "はれじゃないです",
+        "past_aff": "はれでした",
+        "past_neg": "はれじゃなかったです"
+      }
+    }
+  },
+  {
+    "id": "noun-07",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "香港人",
+    "kana": "ホンコンじん",
+    "meaning_zh": "香港人",
+    "example_ja": "あの 人は 香港人じゃなかったです。",
+    "example_kana": "あの ひとは ホンコンじんじゃなかったです。",
+    "example_zh": "嗰個人原來唔係香港人。",
+    "adj_noun_meta": {
+      "pos": "noun",
+      "tenses": {
+        "present_aff": "香港人です",
+        "present_neg": "香港人じゃないです",
+        "past_aff": "香港人でした",
+        "past_neg": "香港人じゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "ホンコンじんです",
+        "present_neg": "ホンコンじんじゃないです",
+        "past_aff": "ホンコンじんでした",
+        "past_neg": "ホンコンじんじゃなかったです"
+      }
+    }
+  },
+  {
+    "id": "noun-08",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "先生",
+    "kana": "せんせい",
+    "meaning_zh": "老師",
+    "example_ja": "母は 先生でした。",
+    "example_kana": "ははは せんせいでした。",
+    "example_zh": "媽咪以前係老師。",
+    "adj_noun_meta": {
+      "pos": "noun",
+      "tenses": {
+        "present_aff": "先生です",
+        "present_neg": "先生じゃないです",
+        "past_aff": "先生でした",
+        "past_neg": "先生じゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "せんせいです",
+        "present_neg": "せんせいじゃないです",
+        "past_aff": "せんせいでした",
+        "past_neg": "せんせいじゃなかったです"
+      }
+    }
+  },
+  {
+    "id": "noun-09",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "日曜日",
+    "kana": "にちようび",
+    "meaning_zh": "星期日",
+    "example_ja": "昨日は 日曜日じゃなかったです。",
+    "example_kana": "きのうは にちようびじゃなかったです。",
+    "example_zh": "尋日唔係星期日。",
+    "adj_noun_meta": {
+      "pos": "noun",
+      "tenses": {
+        "present_aff": "日曜日です",
+        "present_neg": "日曜日じゃないです",
+        "past_aff": "日曜日でした",
+        "past_neg": "日曜日じゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "にちようびです",
+        "present_neg": "にちようびじゃないです",
+        "past_aff": "にちようびでした",
+        "past_neg": "にちようびじゃなかったです"
+      }
+    }
+  },
+  {
+    "id": "noun-10",
+    "type": "adj_noun_tense",
+    "level": "N5",
+    "japanese": "誕生日",
+    "kana": "たんじょうび",
+    "meaning_zh": "生日",
+    "example_ja": "昨日は 友だちの 誕生日でした。",
+    "example_kana": "きのうは ともだちの たんじょうびでした。",
+    "example_zh": "尋日係朋友生日。",
+    "adj_noun_meta": {
+      "pos": "noun",
+      "tenses": {
+        "present_aff": "誕生日です",
+        "present_neg": "誕生日じゃないです",
+        "past_aff": "誕生日でした",
+        "past_neg": "誕生日じゃなかったです"
+      },
+      "tense_kana": {
+        "present_aff": "たんじょうびです",
+        "present_neg": "たんじょうびじゃないです",
+        "past_aff": "たんじょうびでした",
+        "past_neg": "たんじょうびじゃなかったです"
+      }
+    }
+  }
+]

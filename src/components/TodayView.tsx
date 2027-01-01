@@ -131,7 +131,7 @@ export function TodayView({
                 )}
               </div>
               <p className="text-xs text-[#8490A0] mt-1">
-                SRS 詞彙 + 助詞填空 + 動詞變化 · 單手四鍵評分
+                詞彙 + 動詞引導 + 形容詞對比 + 助詞 · 單手四鍵
               </p>
             </div>
           </div>

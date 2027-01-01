@@ -272,12 +272,14 @@ function interleaveNewCards(cards: Card[]): Card[] {
   const vocab = cards.filter((c) => c.type === 'vocab');
   const verbs = cards.filter((c) => c.type === 'verb_conjugation');
   const particles = cards.filter((c) => c.type === 'grammar_particle');
+  const adjNouns = cards.filter((c) => c.type === 'adj_noun_tense');
   const result: Card[] = [];
 
-  const maxLen = Math.max(vocab.length, verbs.length, particles.length);
+  const maxLen = Math.max(vocab.length, verbs.length, particles.length, adjNouns.length);
   for (let i = 0; i < maxLen; i++) {
     if (i < vocab.length) result.push(vocab[i]);
     if (i < verbs.length) result.push(verbs[i]);
+    if (i < adjNouns.length) result.push(adjNouns[i]);
     if (i < particles.length) result.push(particles[i]);
   }
   return result;

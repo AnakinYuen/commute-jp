@@ -1,15 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AlertTriangle,
   CheckCircle2,
   ChevronLeft,
   Eye,
-  Volume2,
+  HelpCircle,
   Sparkles,
+  Volume2,
 } from 'lucide-react';
-import { conjugateVerb, FORM_LABELS } from '../lib/conjugation';
+import { POS_LABELS, TENSE_CELL_LABELS } from '../lib/adjNoun';
+import { conjugateVerb, FORM_LABELS, isLookalikeGroup1 } from '../lib/conjugation';
+import { inferReviewErrorTag } from '../lib/errors';
 import { speakJapanese, stopSpeaking } from '../lib/speech';
 import { createInitialProgress, previewIntervals, reviewCard } from '../lib/srs';
-import type { Card, PlaybackSpeed, Rating, SRSProgress } from '../types';
+import type { Card, ErrorTag, PlaybackSpeed, Rating, SRSProgress, TenseCellKey } from '../types';
+import { TenseMatrixGrid, VerbDiffHighlight } from './DiffHighlight';
 import { FuriganaSentence, FuriganaWord } from './FuriganaText';
 
 interface MorningSessionProps {
@@ -17,8 +22,10 @@ interface MorningSessionProps {
   progressMap: Map<string, SRSProgress>;
   showFurigana: boolean;
   ttsRate: PlaybackSpeed;
+  sessionTitle?: string;
   onToggleFurigana: () => void;
   onRateCard: (updated: SRSProgress) => Promise<void>;
+  onRecordError?: (cardId: string, errorTag: ErrorTag) => Promise<void>;
   onFinishSession: (summary: {
     cardsReviewed: number;
     durationSec: number;
@@ -31,6 +38,7 @@ const TYPE_BADGES: Record<Card['type'], { label: string; color: string }> = {
   vocab: { label: '詞彙', color: 'text-[#5BA4CF] bg-[#5BA4CF]/12' },
   verb_conjugation: { label: '動詞變化', color: 'text-[#E87A4A] bg-[#E87A4A]/14' },
   grammar_particle: { label: '助詞', color: 'text-[#3FB984] bg-[#3FB984]/14' },
+  adj_noun_tense: { label: '對比題', color: 'text-[#9AD0EE] bg-[#5BA4CF]/16' },
 };
 
 const RATINGS: Array<{
@@ -65,13 +73,23 @@ const RATINGS: Array<{
   },
 ];
 
+const ADJ_PROMPT_CELLS: TenseCellKey[] = ['past_neg', 'present_neg', 'past_aff'];
+
+function pickPromptCell(cardId: string): TenseCellKey {
+  let sum = 0;
+  for (let i = 0; i < cardId.length; i++) sum += cardId.charCodeAt(i);
+  return ADJ_PROMPT_CELLS[sum % ADJ_PROMPT_CELLS.length];
+}
+
 export function MorningSession({
   initialQueue,
   progressMap,
   showFurigana,
   ttsRate,
+  sessionTitle = '主動記憶',
   onToggleFurigana,
   onRateCard,
+  onRecordError,
   onFinishSession,
   onExit,
 }: MorningSessionProps) {
@@ -80,6 +98,7 @@ export function MorningSession({
     () => new Map(progressMap),
   );
   const [revealed, setRevealed] = useState(false);
+  const [showMasuHint, setShowMasuHint] = useState(false);
   const [reviewedCount, setReviewedCount] = useState(0);
   const [wrongIds, setWrongIds] = useState<string[]>([]);
   const [finished, setFinished] = useState(initialQueue.length === 0);
@@ -107,6 +126,11 @@ export function MorningSession({
     const { group, dictionary_form, target_form } = currentCard.conjugation_meta;
     return conjugateVerb(dictionary_form, currentCard.kana, group, target_form);
   }, [currentCard]);
+
+  const adjPromptCell = useMemo(
+    () => (currentCard?.type === 'adj_noun_tense' ? pickPromptCell(currentCard.id) : null),
+    [currentCard],
+  );
 
   useEffect(() => {
     return () => {
@@ -144,6 +168,10 @@ export function MorningSession({
     const result = reviewCard(currentProgress, rating);
     await onRateCard(result.next);
 
+    if (rating === 1 && onRecordError) {
+      await onRecordError(currentCard.id, inferReviewErrorTag(currentCard));
+    }
+
     const nextMap = new Map(localProgress);
     nextMap.set(currentCard.id, result.next);
     setLocalProgress(nextMap);
@@ -156,7 +184,6 @@ export function MorningSession({
     const rest = queue.slice(1);
     let nextQueue: Card[];
     if (result.requeueInSession) {
-      // Re-insert 2-3 cards ahead so commuter gets another active recall rep
       const insertAt = Math.min(rest.length, rating === 1 ? 2 : 3);
       nextQueue = [...rest.slice(0, insertAt), currentCard, ...rest.slice(insertAt)];
     } else {
@@ -164,6 +191,7 @@ export function MorningSession({
     }
 
     setRevealed(false);
+    setShowMasuHint(false);
     setQueue(nextQueue);
 
     if (nextQueue.length === 0) {
@@ -172,7 +200,6 @@ export function MorningSession({
     }
   };
 
-  // Convenient keyboard shortcuts for desktop review
   useEffect(() => {
     if (finished) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -196,12 +223,12 @@ export function MorningSession({
           <CheckCircle2 className="h-9 w-9" />
         </div>
         <h2 className="text-2xl font-bold tracking-tight text-[#F1F5F0]">
-          {reviewedCount > 0 ? '返工節完成，叻仔！' : '今日排程已全部清晒'}
+          {reviewedCount > 0 ? '呢節完成，叻仔！' : '今日排程已全部清晒'}
         </h2>
         <p className="mt-2 text-sm text-[#8490A0] leading-relaxed">
           {reviewedCount > 0
             ? `啱啱溫咗 ${reviewedCount} 次（約 ${mins} 分鐘）· 需要重溫 ${uniqueWrong} 張。`
-            : '可以去「練習」做 2 分鐘動詞／助詞快測，或者聽住放工模式溫故知新。'}
+            : '可以去「練習」做 2 分鐘動詞／對比題快測，或者聽住放工模式溫故知新。'}
         </p>
         <button
           id="morning-done-btn"
@@ -209,7 +236,7 @@ export function MorningSession({
           onClick={onExit}
           className="mt-8 h-14 w-full max-w-[300px] rounded-2xl bg-[#E87A4A] text-base font-semibold text-[#0D1117] active:scale-[0.98]"
         >
-          返回今日
+          返回
         </button>
       </div>
     );
@@ -224,10 +251,27 @@ export function MorningSession({
   const ruleLine =
     currentCard.type === 'verb_conjugation'
       ? conjugationInfo?.rule_zh
-      : currentCard.particle_meta?.one_line_rule_zh;
+      : currentCard.type === 'adj_noun_tense' && currentCard.adj_noun_meta
+        ? currentCard.adj_noun_meta.trap_note_zh ??
+          currentCard.adj_noun_meta.one_line_rule_zh ??
+          POS_LABELS[currentCard.adj_noun_meta.pos].rule
+        : currentCard.particle_meta?.one_line_rule_zh;
 
   const audioText =
     currentCard.type === 'grammar_particle' ? currentCard.example_ja : currentCard.japanese;
+
+  const isLookalikeVerb =
+    currentCard.type === 'verb_conjugation' &&
+    currentCard.conjugation_meta &&
+    (currentCard.conjugation_meta.is_lookalike ||
+      isLookalikeGroup1(
+        currentCard.conjugation_meta.dictionary_form,
+        currentCard.kana,
+        currentCard.conjugation_meta.group,
+      ));
+
+  const masuHintText =
+    currentCard.conjugation_meta?.masu_hint_zh ?? conjugationInfo?.masuHintZh ?? '';
 
   return (
     <div className="flex min-h-[100dvh] flex-col px-4 pt-safe pb-safe">
@@ -238,15 +282,15 @@ export function MorningSession({
           type="button"
           onClick={() => void handleExit()}
           className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#151B23] border border-white/10 text-[#B9C2CF] active:bg-[#1C2430]"
-          aria-label="結束返工模式"
+          aria-label="結束主動記憶"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
 
         <div className="flex-1">
           <div className="flex items-center justify-between text-[11px] text-[#8490A0] mb-1.5">
-            <span>主動記憶</span>
-            <span className="tabular-nums">餘 {queue.length} 張</span>
+            <span className="truncate">{sessionTitle}</span>
+            <span className="tabular-nums shrink-0 ml-2">餘 {queue.length} 張</span>
           </div>
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#1C2430]">
             <div
@@ -273,10 +317,10 @@ export function MorningSession({
 
       {/* Main Flashcard */}
       <main className="flex-1 flex flex-col justify-center py-3">
-        <div className="surface-card rounded-3xl p-6 flex flex-col min-h-[340px]">
+        <div className="surface-card rounded-3xl p-5 flex flex-col min-h-[340px]">
           {/* Card Meta */}
-          <div className="flex items-center justify-between gap-2 mb-6">
-            <div className="flex items-center gap-2">
+          <div className="flex items-center justify-between gap-2 mb-4">
+            <div className="flex items-center gap-1.5 flex-wrap">
               <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${badge.color}`}>
                 {badge.label}
               </span>
@@ -288,13 +332,23 @@ export function MorningSession({
                   重溫
                 </span>
               )}
+              {revealed && currentCard.adj_noun_meta?.is_trap && (
+                <span className="rounded-full bg-[#E56B6F]/16 px-2.5 py-1 text-xs font-semibold text-[#F5A3A6]">
+                  陷阱詞
+                </span>
+              )}
+              {revealed && isLookalikeVerb && (
+                <span className="rounded-full bg-[#E5A93C]/16 px-2.5 py-1 text-xs font-semibold text-[#F4CE83]">
+                  假裝2類
+                </span>
+              )}
             </div>
 
             <button
               id="morning-speak-btn"
               type="button"
               onClick={() => void speakJapanese(audioText, ttsRate)}
-              className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[#1C2430] text-[#B9C2CF] active:bg-[#263142]"
+              className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[#1C2430] text-[#B9C2CF] active:bg-[#263142]"
               aria-label="播放日文讀音"
             >
               <Volume2 className="h-5 w-5" />
@@ -311,9 +365,7 @@ export function MorningSession({
                       ? currentCard.example_ja
                       : currentCard.particle_meta?.sentence_blank ?? currentCard.japanese
                   }
-                  kana={
-                    revealed ? currentCard.example_kana : currentCard.kana
-                  }
+                  kana={revealed ? currentCard.example_kana : currentCard.kana}
                   showFurigana={revealed || showFurigana}
                   className="text-2xl leading-relaxed font-semibold text-[#F1F5F0]"
                   kanaClassName="text-sm text-[#9AA6B6] mb-2"
@@ -323,7 +375,7 @@ export function MorningSession({
                 )}
               </div>
             ) : (
-              <div>
+              <div className="w-full">
                 <div className="text-4xl leading-snug font-bold tracking-wide text-[#F1F5F0]">
                   <FuriganaWord
                     japanese={currentCard.japanese}
@@ -331,13 +383,44 @@ export function MorningSession({
                     showFurigana={revealed || showFurigana}
                   />
                 </div>
+
                 {currentCard.type === 'verb_conjugation' && currentCard.conjugation_meta && (
+                  <div className="mt-4 flex flex-col items-center gap-2.5">
+                    <div className="inline-flex items-center gap-2 rounded-2xl bg-[#1C2430] px-4 py-2 text-xs text-[#B9C2CF]">
+                      <span>{revealed ? `${currentCard.conjugation_meta.group}類動詞` : '先分動詞類'}</span>
+                      <span className="text-white/20">·</span>
+                      <span className="font-semibold text-[#E87A4A]">
+                        變「{FORM_LABELS[currentCard.conjugation_meta.target_form].ja}」
+                      </span>
+                    </div>
+
+                    {!revealed && (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => setShowMasuHint((v) => !v)}
+                          className="inline-flex h-10 items-center gap-1.5 rounded-xl bg-[#1C2430]/80 border border-white/8 px-3.5 text-xs text-[#B9C2CF]"
+                        >
+                          <HelpCircle className="h-3.5 w-3.5 text-[#E5A93C]" />
+                          <span>{showMasuHint ? '收起提示' : 'ます形驗算提示'}</span>
+                        </button>
+                        {showMasuHint && (
+                          <p className="max-w-[340px] rounded-xl bg-[#E5A93C]/10 border border-[#E5A93C]/25 px-3 py-2 text-xs text-[#F4CE83] leading-relaxed">
+                            {masuHintText}
+                          </p>
+                        )}
+                      </>
+                    )}
+                  </div>
+                )}
+
+                {currentCard.type === 'adj_noun_tense' && adjPromptCell && !revealed && (
                   <div className="mt-4 inline-flex items-center gap-2 rounded-2xl bg-[#1C2430] px-4 py-2 text-xs text-[#B9C2CF]">
-                    <span>{currentCard.conjugation_meta.group}類動詞</span>
-                    <span className="text-white/20">·</span>
-                    <span className="font-semibold text-[#E87A4A]">
-                      變「{FORM_LABELS[currentCard.conjugation_meta.target_form].ja}」
+                    <span className="font-semibold text-[#9AD0EE]">
+                      講出「{TENSE_CELL_LABELS[adjPromptCell].full}」
                     </span>
+                    <span className="text-white/20">·</span>
+                    <span>{TENSE_CELL_LABELS[adjPromptCell].cueZh}</span>
                   </div>
                 )}
               </div>
@@ -346,30 +429,23 @@ export function MorningSession({
 
           {/* Revealed Back */}
           {revealed && (
-            <div className="mt-5 pt-5 border-t border-white/10 space-y-4 animate-reveal">
+            <div className="mt-4 pt-4 border-t border-white/10 space-y-3.5 animate-reveal">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <div>
                   {currentCard.type !== 'grammar_particle' && (
-                    <div className="text-sm text-[#9AA6B6] mb-0.5">{currentCard.kana}</div>
+                    <div className="text-xs text-[#9AA6B6] mb-0.5">
+                      {currentCard.kana}
+                      {currentCard.adj_noun_meta && (
+                        <span className="ml-2 text-[#8490A0]">
+                          · {POS_LABELS[currentCard.adj_noun_meta.pos].label}
+                        </span>
+                      )}
+                    </div>
                   )}
-                  <div className="text-xl font-semibold text-[#F1F5F0]">
+                  <div className="text-lg font-semibold text-[#F1F5F0]">
                     {currentCard.meaning_zh}
                   </div>
                 </div>
-
-                {currentCard.type === 'verb_conjugation' && conjugationInfo && (
-                  <div className="rounded-2xl bg-[#E87A4A]/14 px-3.5 py-2 text-right">
-                    <div className="text-[11px] text-[#F2A684]">
-                      {FORM_LABELS[currentCard.conjugation_meta!.target_form].ja}
-                    </div>
-                    <div className="text-lg font-bold text-[#F1F5F0]">
-                      {conjugationInfo.kanji}
-                      <span className="ml-1.5 text-xs font-normal text-[#B9C2CF]">
-                        ({conjugationInfo.kana})
-                      </span>
-                    </div>
-                  </div>
-                )}
 
                 {currentCard.type === 'grammar_particle' && currentCard.particle_meta && (
                   <div className="rounded-2xl bg-[#3FB984]/16 px-4 py-1.5 text-center">
@@ -381,10 +457,37 @@ export function MorningSession({
                 )}
               </div>
 
-              {/* 1-line Grammar / Conjugation Rule Hint */}
+              {/* Verb Stem/Ending Diff Highlight */}
+              {currentCard.type === 'verb_conjugation' && conjugationInfo && currentCard.conjugation_meta && (
+                <VerbDiffHighlight
+                  output={conjugationInfo}
+                  targetFormLabel={FORM_LABELS[currentCard.conjugation_meta.target_form].ja}
+                />
+              )}
+
+              {/* Adj / Noun 2x2 Tense Matrix */}
+              {currentCard.type === 'adj_noun_tense' && currentCard.adj_noun_meta && (
+                <TenseMatrixGrid
+                  meta={currentCard.adj_noun_meta}
+                  highlightCell={adjPromptCell ?? 'past_neg'}
+                  compact
+                />
+              )}
+
+              {/* 1-line Rule / Trap Warning */}
               {ruleLine && (
-                <div className="flex items-start gap-2 rounded-2xl bg-[#1C2430] px-3.5 py-2.5 text-xs leading-relaxed text-[#E5C9A8]">
-                  <Sparkles className="h-4 w-4 shrink-0 text-[#E87A4A] mt-0.5" />
+                <div
+                  className={`flex items-start gap-2 rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
+                    currentCard.adj_noun_meta?.is_trap
+                      ? 'bg-[#E56B6F]/10 border border-[#E56B6F]/30 text-[#F8C4C6]'
+                      : 'bg-[#1C2430] text-[#E5C9A8]'
+                  }`}
+                >
+                  {currentCard.adj_noun_meta?.is_trap ? (
+                    <AlertTriangle className="h-4 w-4 shrink-0 text-[#E56B6F] mt-0.5" />
+                  ) : (
+                    <Sparkles className="h-4 w-4 shrink-0 text-[#E87A4A] mt-0.5" />
+                  )}
                   <span>{ruleLine}</span>
                 </div>
               )}
